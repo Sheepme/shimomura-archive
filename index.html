@@ -3116,7 +3116,7 @@ const today = () => { const d=new Date(); return d.getFullYear()+'年'+(d.getMon
 
 /* ---------- サーバー呼び出し ---------- */
 const NO_TOKEN = ['startLogin','login','appBuild'];
-const BUILD = 'ce9b70397a', APP_URL = location.origin + location.pathname;
+const BUILD = '6fcf869291', APP_URL = location.origin + location.pathname;
 let lastBuildChk = 0;
 function checkBuild(){
   if (!BUILD || BUILD.indexOf('<') === 0 || $('#updBar')) return; const n = Date.now(); if (n - lastBuildChk < 60000) return; lastBuildChk = n;
@@ -3648,6 +3648,9 @@ const yearOf = s => { const m = String(s||'').match(/(\d{4})/); return m ? +m[1]
 const dateKey = s => { const m = String(s||'').match(/(\d{4})(?:年|[\/\-.])?\s*(?:(\d{1,2})月?)?\s*(?:(\d{1,2})日?)?/); return m ? (+m[1])*10000 + (+(m[2]||0))*100 + (+(m[3]||0)) : 99999999; };
 
 /* ---------- 一覧 ---------- */
+/* 旧字・異体字（遙と遥、國と国、屛と屏 など）は、探すときは同じ字として扱う（12/6 開発 v30 本人「作品名、旧名が混同してる場合がある。遙翔（遥翔）がどちらも同じなので、どちらでも検索できるように」）。台帳の文字は変えない。組の最後の字にそろえる */
+const ITJ = {}, ITJ_ALT = {}; '遙遥 搖揺 謠謡 亞亜 惡悪 壓圧 圍囲 爲為 醫医 壹壱 隱隠 營営 榮栄 衞衛 驛駅 圓円 鹽塩 奧奥 應応 歐欧 毆殴 櫻桜 穩穏 假仮 價価 畫画 會会 囘回 壞壊 懷懐 繪絵 擴拡 覺覚 學学 嶽岳 樂楽 渴渇 卷巻 陷陥 寬寛 歡歓 觀観 關関 氣気 歸帰 僞偽 戲戯 犧犠 舊旧 據拠 擧挙 峽峡 狹狭 曉暁 區区 驅駆 勳勲 徑径 莖茎 惠恵 溪渓 經経 繼継 輕軽 鷄雞鶏 藝芸 缺欠 儉倹 劍劒剣 圈圏 檢検 權権 獻献 縣県 險険 顯顕 驗験 嚴厳 效効 廣広 恆恒 黃黄 國国 黑黒 濟済 碎砕 齋斎 劑剤 雜雑 參参 慘惨 棧桟 蠶蚕 贊賛 殘残 絲糸 齒歯 兒児 辭辞 濕湿 實実 舍舎 寫写 釋釈 壽寿 收収 從従 澁渋 獸獣 縱縦 肅粛 處処 敍叙 將将 稱称 燒焼 證証 奬奨 條条 狀状 乘乗 淨浄 剩剰 疊畳 讓譲 釀醸 觸触 寢寝 愼慎 眞真 盡尽 圖図 粹粋 醉酔 隨随 髓髄 數数 樞枢 聲声 靜静 齊斉 攝摂 竊窃 專専 戰戦 淺浅 潛潜 纖繊 踐践 錢銭 禪禅 雙双 壯壮 搜捜 插挿 爭争 總総 聰聡 莊荘 裝装 騷騒 增増 藏蔵 臟臓 卽即 屬属 續続 墮堕 體躰体 對対 帶帯 滯滞 臺台 瀧滝 擇択 澤沢 單単 擔担 膽胆 團団 彈弾 斷断 癡痴 遲遅 晝昼 蟲虫 鑄鋳 廳庁 徵徴 聽聴 敕勅 鎭鎮 遞逓 鐵鉄 轉転 點点 傳伝 黨党 盜盗 燈灯 當当 鬪鬭闘 德徳 獨独 讀読 屆届 繩縄 貳弐 惱悩 腦脳 霸覇 廢廃 拜拝 賣売 麥麦 發発 髮髪 拔抜 蠻蛮 祕秘 濱濵浜 甁瓶 拂払 佛仏 竝並 變変 邊邉辺 辨瓣辯弁 舖舗 步歩 穗穂 寶宝 豐豊 沒没 飜翻 每毎 萬万 滿満 默黙 譯訳 藥薬 與与 豫予 餘余 譽誉 樣様 來来 賴頼 亂乱 覽覧 龍竜 兩両 獵猟 綠緑 壘塁 淚涙 勵励 禮礼 靈霊 齡齢 戀恋 爐炉 勞労 樓楼 錄録 灣湾 歲歳 曾曽 靑青 淸清 硏研 姬姫 晉晋 巢巣 龜亀 戶戸 屛屏 嶋嶌島 﨑嵜崎 髙高 冨富 峯峰 舘館 渕淵 桒桑 凜凛 鷗鴎 螢蛍 驒騨 槇槙 籠篭 鶯鴬'.split(' ').forEach(g => { const t = g.split(''), to = t.pop(); ITJ_ALT[to] = to + t.join(''); t.forEach(c => ITJ[c] = to); });
+const ITJ_RE = new RegExp('[' + Object.keys(ITJ).join('') + ']', 'g'), itjC = c => ITJ[c], itj = s => String(s == null ? '' : s).replace(ITJ_RE, itjC);
 /* 見つからないときの「もしかして」（10/7 本人「郡翔で検索しても出てこない」＝群翔）：作品名の中で、探した言葉と1文字だけちがう所。ちがう1文字は同じ種類（漢字なら漢字）のときだけ。多い順に4つまで */
 function didYouMean(q0){ const q = String(q0 || '').normalize('NFKC').trim(); if (q.length < 2 || q.length > 12 || /^[\d\s.-]+$/.test(q)) return []; const n = q.length, C = {};
   const ty = c => /[\u3400-\u9fff\uf900-\ufaff々]/.test(c) ? 'k' : /[\u3041-\u309f]/.test(c) ? 'h' : /[\u30a0-\u30ff]/.test(c) ? 't' : /[A-Za-z0-9]/.test(c) ? 'a' : '';
@@ -3657,7 +3660,7 @@ function didYouMean(q0){ const q = String(q0 || '').normalize('NFKC').trim(); if
   return Object.keys(C).sort((a, b) => C[b] - C[a]).slice(0, 4).map(x => [x, C[x]]); }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-dym]'); if (!b) return; const q = $('#q'); if (q) q.value = b.dataset.dym; S.q = b.dataset.dym; S.limit = 60; render(); });
 function filtered(){
-  const q = qArea(S.q.normalize('NFKC').trim().toLowerCase().replace(/^no\.?\s*/,'')); /* 全角・半角の数字や英字は同じものとして探す。自宅のエリアの書き方もそろえる */
+  const q = qArea(S.q.normalize('NFKC').replace(ITJ_RE, itjC).trim().toLowerCase().replace(/^no\.?\s*/,'')); /* 全角・半角の数字や英字は同じものとして探す。自宅のエリアの書き方もそろえる */
   let a = S.works.filter(w => {
     const f = S.filter;
     if (f==='flag' && !w['要確認']) return false;
@@ -3671,7 +3674,7 @@ function filtered(){
     if (subOn(f) && S.mus && subKey(f, w)!==S.mus) return false;
     if (!q) return true;
     const hay = [w['作品番号'],(OLDS[w['作品番号']] || []).join(' '),w['作品名'],w['作品名メモ'],w['制作年'],w['画材'],w['種別'],w['シリーズ'],w['所在'],w['所在区分']==='美術館' ? musNames(w['所在']) : '',w['所在区分']==='自宅' && homeArea(w) ? areaLab(homeArea(w)) : '',w['所在区分']==='個人蔵' && !isGuest() ? ownerName(w) : '',w['補足'],w['状態メモ']]
-      .concat((eventBy[w['作品番号']]||[]).map(e=>e['相手先・場所']+' '+e['内容']+' '+e['日付'])).join(' ').normalize('NFKC').toLowerCase();
+      .concat((eventBy[w['作品番号']]||[]).map(e=>e['相手先・場所']+' '+e['内容']+' '+e['日付'])).join(' ').normalize('NFKC').replace(ITJ_RE, itjC).toLowerCase();
     const mu = w['所在区分']==='美術館' ? musOf(w['所在']) : '', hay2 = hay.replace(/立/g, ''); /* 美術館は旧名・略称でも出す（京都市立美術館＝京都市美術館＝京都市京セラ美術館） */
     const ar = w['所在区分']==='自宅' ? homeArea(w).toLowerCase() : ''; /* 「エリアa」は、自宅のエリアが a の作品だけ（メモの「エリアA」だけでは選ばない。10/28 開発 v25） */
     return q.split(/\s+/).every(t => { const am = t.match(/^エリア([a-z0-9]{1,3})$/); if (am) return w['所在区分']==='自宅' && ar === am[1];
@@ -6305,7 +6308,7 @@ async function dfPreview(card, d, x, inline){
 /* 全角・半角や空白の違いを気にせず探すための正規表現 */
 function fzRe(q, flags){ const cs = [...String(q || '').normalize('NFKC').replace(/\s+/g, '')]; if (!cs.length) return null;
   const e = c => c.replace(/[.*+?^${}()|[\]\\\-\/]/g, '\\$&');
-  try { return new RegExp(cs.map(c => { const k = c.charCodeAt(0); return k > 32 && k < 127 ? `[${e(c)}${String.fromCharCode(k + 0xFEE0)}]` : e(c); }).join('\\s*'), flags || ''); } catch(e){ return null; } }
+  try { return new RegExp(cs.map(c => { const k = c.charCodeAt(0); return k > 32 && k < 127 ? `[${e(c)}${String.fromCharCode(k + 0xFEE0)}]` : ITJ_ALT[itj(c)] ? `[${ITJ_ALT[itj(c)]}]` : e(c); }).join('\\s*'), flags || ''); } catch(e){ return null; } }
 /* 食い違いの値が、書き起こしのどのページにあるか（日付は「8月21日」などの書き方も試す） */
 function dfVariants(v){ v = String(v || '').trim(); const out = [v]; let m;
   if ((m = v.normalize('NFKC').match(/^(\d{4})[\/.\-年](\d{1,2})(?:[\/.\-月](\d{1,2}))?/))) { const M = +m[2], D = m[3] ? +m[3] : 0;
@@ -6369,7 +6372,7 @@ const OCRC = {};
 const ocrHas = d => { const o = d && docRes(d).OCR; return !!(o && o.f && !o.part && o.pdf && o.pdf === docPdfFid(d)); };
 function ocrOf(did){ const d = docById(did); if (!ocrHas(d)) return Promise.resolve(null); const k = did + '|' + docRes(d).OCR.at;
   return OCRC[k] || (OCRC[k] = call('getOcr', did).then(x => x ? JSON.parse(x) : null).catch(() => { delete OCRC[k]; return null; })); }
-const ocrQ = q => String(q || '').normalize('NFKC').toLowerCase().replace(/[\s〓]/g, '');
+const ocrQ = q => String(q || '').normalize('NFKC').replace(ITJ_RE, itjC).toLowerCase().replace(/[\s〓]/g, '');
 function ocrNorm(pg){ if (pg._n) return pg._n; let s = ''; const ix = [], t = pg.t || '';
   for (let i = 0; i < t.length; i++) { const c = ocrQ(t[i]); for (let u = 0; u < c.length; u++) { s += c[u]; ix.push(i); } } return (pg._n = { s, ix }); }
 const ocrBox = (b, i) => { const x = String(b || '').substr(i * 8, 8); if (x.length < 8 || x[0] === '~') return null; const v = []; for (let k = 0; k < 4; k++) v.push(parseInt(x.substr(k * 2, 2), 36)); return v.some(isNaN) ? null : v; };
@@ -6662,7 +6665,7 @@ try { S.dfz = +localStorage.getItem('smr_dfz') || 0; } catch(e){ S.dfz = 0; }
 const dfCols = () => { const w = innerWidth >= 900, d = w ? 5 : 2, lo = w ? 3 : 1, hi = w ? 9 : 4; return Math.min(hi, Math.max(lo, S.dfz || d)); };
 function renderDocFiles(){
   let path = S.dpath || [], t = docTreeAt(path); if (!t) { path = S.dpath = []; t = docTree(); }
-  const root = docTree(), q = (S.dfq || '').trim(), k = q.normalize('NFKC').toLowerCase(), icon = S.dfv === 'icon';
+  const root = docTree(), q = (S.dfq || '').trim(), k = q.normalize('NFKC').replace(ITJ_RE, itjC).toLowerCase(), icon = S.dfv === 'icon';
   NOTEQ = k ? q : '';
   const nNew = docsOf('まだ').length, nRev = docsOf('確認待ち').length, nChk = (S.docs||[]).filter(d => d['状態']==='登録済み' && docWarn(d)).length;
   const work = `<div class="fwork"><button type="button" class="fchip main" data-docnew="">${ico('photo')}書類を撮る</button><button type="button" class="fchip" data-pdfscan="1">📄 スキャンを読み取る</button>`
@@ -6679,13 +6682,13 @@ function renderDocFiles(){
   /* 中身：フォルダ（そのまま）→ 書類。探しているときは、下のフォルダの分もまとめて */
   let items = [];
   if (k) { const walk = (x, pp) => { x.docs.forEach(d => items.push({ d, pp })); Object.keys(x.k).sort(dfSort).forEach(n => walk(x.k[n], pp.concat(lab(n)))); }; walk(root, []); /* 探すときは、選んでいるバインダーに関係なく全体から（10/11 開発 v19） */
-    items = items.filter(({ d }) => [docTitle(d), docRes(d)['要約'], docRes(d)['相手先'], docRes(d)['日付'], docRes(d)['書類の種類']].join(' ').normalize('NFKC').toLowerCase().indexOf(k) >= 0); }
+    items = items.filter(({ d }) => [docTitle(d), docRes(d)['要約'], docRes(d)['相手先'], docRes(d)['日付'], docRes(d)['書類の種類']].join(' ').normalize('NFKC').replace(ITJ_RE, itjC).toLowerCase().indexOf(k) >= 0); }
   else { Object.keys(t.k).sort(dfSort).forEach(n => items.push({ f: n, c: t.k[n] })); t.docs.forEach(d => items.push({ d })); }
   const nm = x => docTitle(x.d), dt = x => String(docRes(x.d)['日付'] || ''), kd = x => docRes(x.d)['書類の種類'] || (docRes(x.d).PDF ? 'PDF' : '写真');
   const sk = S.dfs || 'name', sd = S.dfsd || 1, F = items.filter(x => x.f), D = items.filter(x => x.d);
   D.sort((a, b) => sd * (sk === 'date' ? dt(a).localeCompare(dt(b)) || nm(a).localeCompare(nm(b), 'ja', { numeric: true }) : sk === 'kind' ? kd(a).localeCompare(kd(b), 'ja') || nm(a).localeCompare(nm(b), 'ja', { numeric: true })
     : (a.pp || []).join('/').localeCompare((b.pp || []).join('/'), 'ja', { numeric: true }) || String(a.d['書類ID']).localeCompare(String(b.d['書類ID']), 'ja', { numeric: true })));
-  if (sk === 'date') { const span = c => { let lo = '', hi = ''; const w = x => { x.docs.forEach(d => { const v = String(docRes(d)['日付'] || '').normalize('NFKC').trim(); if (!v) return; if (!lo || v < lo) lo = v; if (!hi || v > hi) hi = v; }); Object.values(x.k).forEach(w); }; w(c); return [lo, hi]; };
+  if (sk === 'date') { const span = c => { let lo = '', hi = ''; const w = x => { x.docs.forEach(d => { const v = String(docRes(d)['日付'] || '').normalize('NFKC').replace(ITJ_RE, itjC).trim(); if (!v) return; if (!lo || v < lo) lo = v; if (!hi || v > hi) hi = v; }); Object.values(x.k).forEach(w); }; w(c); return [lo, hi]; };
     const fk = x => x._k != null ? x._k : (x._k = span(x.c)[sd < 0 ? 1 : 0]);
     F.sort((a, b) => { const A = fk(a), B = fk(b); if (!A !== !B) return A ? -1 : 1; return (A && B ? sd * A.localeCompare(B) : 0) || dfSort(a.f, b.f); }); } /* フォルダも日付で（10/12 開発 v20 本人「並べ順が機能してない」） */
   items = F.concat(D);
@@ -7326,8 +7329,8 @@ function ivDraw(){
   const modeBtn = SR && QV.micOk ? `<button class="qzlink" data-iv="mode">${IV.text ? '🎤 声で答える' : '⌨ 文字で答える'}</button>` : '';
   let body;
   if (IV.mode==='list') {
-    const q = (IV.lq || '').normalize('NFKC').trim().toLowerCase(), all = S.works.filter(w => !['廃棄','統合済み'].includes(w['所在区分']));
-    const hit = (q ? all.filter(w => [w['作品番号'], w['作品名'], w['作品名メモ'], w['所在']].join(' ').normalize('NFKC').toLowerCase().includes(q)) : IV.list.map(workOf).filter(Boolean)).slice(0, 60);
+    const q = (IV.lq || '').normalize('NFKC').replace(ITJ_RE, itjC).trim().toLowerCase(), all = S.works.filter(w => !['廃棄','統合済み'].includes(w['所在区分']));
+    const hit = (q ? all.filter(w => [w['作品番号'], w['作品名'], w['作品名メモ'], w['所在']].join(' ').normalize('NFKC').replace(ITJ_RE, itjC).toLowerCase().includes(q)) : IV.list.map(workOf).filter(Boolean)).slice(0, 60);
     body = `<div class="ivmain"><div class="ivqt">どの絵について話す？</div></div>
       <div class="search ivls"><input id="ivLq" type="search" placeholder="番号・作品名で探す" value="${esc(IV.lq||'')}"></div>
       <div class="ivgrid">${hit.map(w => `<button class="ivpick" data-ivpick="${esc(w['作品番号'])}"><span class="ivth">${hasPh(w['作品番号']) ? thImg(photoBy[w['作品番号']][0]['ファイルID'], 200) : '📷'}</span><b>${esc(w['作品名'] || '無題')}</b><small>${esc(nol(w['作品番号']))}</small></button>`).join('') || '<p class="muted">見つかりません</p>'}</div>
@@ -7552,10 +7555,10 @@ function sheetLinkWork(no){
     <div class="btns"><button type="button" data-close>やめる</button><button type="button" class="primary" id="ok">ひも付ける</button></div>`);
   const label = () => { $('#ok').textContent = sel.size ? `ひも付ける（${sel.size}件）` : 'ひも付ける'; };
   const draw = () => {
-    const q = ($('#lq').value||'').normalize('NFKC').trim().toLowerCase();
+    const q = ($('#lq').value||'').normalize('NFKC').replace(ITJ_RE, itjC).trim().toLowerCase();
     const src = tab==='ex' ? S.exhibits.filter(x => !lx.has(x['展覧会ID'])).map(x => ({k:'ex', id:x['展覧会ID'], t:x['名称'], d:x['開始日'], s:[x['会場'], x['都市']].filter(Boolean).join('・')}))
                            : S.pubs.filter(p => !lp.has(p['資料ID'])).map(p => ({k:'pb', id:p['資料ID'], t:p['タイトル'], d:p['発行年月'], s:[p['種類'], p['発行元']].filter(Boolean).join('・')}));
-    const list = src.filter(r => !q || [r.t, r.d, r.s].join(' ').normalize('NFKC').toLowerCase().includes(q)).sort((a, b) => dateKey(a.d) - dateKey(b.d)).slice(0, 150);
+    const list = src.filter(r => !q || [r.t, r.d, r.s].join(' ').normalize('NFKC').replace(ITJ_RE, itjC).toLowerCase().includes(q)).sort((a, b) => dateKey(a.d) - dateKey(b.d)).slice(0, 150);
     $('#lres').innerHTML = list.map(r => `<button type="button" class="lm ${sel.has(r.k + '|' + r.id) ? 'on' : ''}" data-lk="${r.k}|${esc(r.id)}"><span class="lck">✓</span><span class="lt">${r.k==='ex' ? PRM(r.t) : ''}${esc(r.t || '（名前なし）')}<small>${esc([yr(r.d), r.s].filter(Boolean).join('　'))}</small></span></button>`).join('') || '<p class="muted">見つかりません</p>';
   };
   $('#lq').oninput = draw;
@@ -7816,13 +7819,13 @@ const isOtNo = no => !!otById[no];
 const nol = no => (OTRE.test(String(no)) ? '' : 'No.') + no; // 表示用の番号（その他の作品は「No.」を付けない）
 /* 作品を探す入力欄の候補（小文字・番号だけ・名前の一部でも出る） */
 function workHits(v){
-  const q = String(v||'').normalize('NFKC').trim().toLowerCase().replace(/^no\.?\s*/, ''); if (!q) return [];
+  const q = String(v||'').normalize('NFKC').replace(ITJ_RE, itjC).trim().toLowerCase().replace(/^no\.?\s*/, ''); if (!q) return [];
   const all = S.works.concat(S.others||[]);
   const dm = q.match(/^([a-z]?)\s*-?\s*0*(\d+)$/), out = [];
-  all.forEach(w => { const no = String(w['作品番号']), lo = no.toLowerCase(), nm = String(w['作品名']||'').toLowerCase();
+  all.forEach(w => { const no = String(w['作品番号']), lo = no.toLowerCase(), nm = itj(String(w['作品名']||'').normalize('NFKC')).toLowerCase();
     let sc = 0;
     if (dm) { const m = lo.match(/^([a-z]?)0*(\d+)/); if (m && (!dm[1] || dm[1]===m[1])) { if (m[2]===dm[2]) sc = 3; else if (m[2].startsWith(dm[2])) sc = 2; } }
-    if (!sc && (lo.includes(q) || nm.includes(q) || String(w['作品名メモ']||'').toLowerCase().includes(q))) sc = 1;
+    if (!sc && (lo.includes(q) || nm.includes(q) || itj(String(w['作品名メモ']||'').normalize('NFKC')).toLowerCase().includes(q))) sc = 1;
     if (sc) out.push([sc, w]); });
   return out.sort((a, b) => b[0]-a[0] || String(a[1]['作品番号']).localeCompare(String(b[1]['作品番号']))).slice(0, 8).map(x => x[1]);
 }
@@ -8048,8 +8051,8 @@ function renderExList(){
   drawExList();
 }
 function drawExList(){
-  const q = S.xq.normalize('NFKC').trim().toLowerCase();
-  const list = S.exhibits.filter(x => (S.xt==='すべて' || x['種類']===S.xt) && (!S.xmain || x['主要']) && (!S.xnl || !(worksByEx[x['展覧会ID']]||[]).length) && (!q || [x['名称'], x['会場'], x['都市'], x['開始日'], x['主催'], x['メモ']].join(' ').normalize('NFKC').toLowerCase().includes(q)));
+  const q = S.xq.normalize('NFKC').replace(ITJ_RE, itjC).trim().toLowerCase();
+  const list = S.exhibits.filter(x => (S.xt==='すべて' || x['種類']===S.xt) && (!S.xmain || x['主要']) && (!S.xnl || !(worksByEx[x['展覧会ID']]||[]).length) && (!q || [x['名称'], x['会場'], x['都市'], x['開始日'], x['主催'], x['メモ']].join(' ').normalize('NFKC').replace(ITJ_RE, itjC).toLowerCase().includes(q)));
   const Y = {}; list.forEach(x => { const y = yr(x['開始日']) || '年不明'; (Y[y] = Y[y] || []).push(x); });
   const ys = Object.keys(Y).filter(y => y!=='年不明').sort(); if (Y['年不明']) ys.push('年不明');
   let html = `<div class="chead"><h2>展覧会</h2><p class="csub">${list.length}件${list.length!==S.exhibits.length ? '（全' + S.exhibits.length + '件）' : ''}</p></div>`;
@@ -8081,8 +8084,8 @@ function pbcStep(ph){ const ids = String(ph.dataset.pbs || '').split(',').filter
   ph.querySelectorAll('.pbsl.on').forEach(e => { if (e !== im) e.classList.remove('on'); }); im.classList.add('on'); ph.classList.add('pbon'); ph.dataset.pbi = i;
   if (ids[i]) pbcImg(ph, ids[i]); } /* 1つ先を読んでおく */
 function drawPbList(){
-  const q = S.pq.normalize('NFKC').trim().toLowerCase();
-  const list = S.pubs.filter(p => (S.pt==='すべて' || p['種類']===S.pt) && (!S.pnl || !(worksByPb[p['資料ID']]||[]).length) && (!q || [p['タイトル'], p['発行元'], p['著者・編者'], p['発行年月'], p['掲載内容'], p['メモ']].join(' ').normalize('NFKC').toLowerCase().includes(q)))
+  const q = S.pq.normalize('NFKC').replace(ITJ_RE, itjC).trim().toLowerCase();
+  const list = S.pubs.filter(p => (S.pt==='すべて' || p['種類']===S.pt) && (!S.pnl || !(worksByPb[p['資料ID']]||[]).length) && (!q || [p['タイトル'], p['発行元'], p['著者・編者'], p['発行年月'], p['掲載内容'], p['メモ']].join(' ').normalize('NFKC').replace(ITJ_RE, itjC).toLowerCase().includes(q)))
     .sort((a,b) => dateKey(a['発行年月'])-dateKey(b['発行年月']) || String(a['タイトル']).localeCompare(String(b['タイトル']),'ja'));
   let html = `<div class="chead"><h2>画集・資料</h2><p class="csub">${list.length}件${list.length!==S.pubs.length ? '（全' + S.pubs.length + '件）' : ''}</p></div>`;
   html += '<div class="grid">' + list.map(p => { const n = new Set(worksByPb[p['資料ID']]||[]).size;
@@ -8118,8 +8121,8 @@ function sheetLink(kind, id){
     <div class="btns"><button type="button" data-close>やめる</button><button type="button" class="primary" id="ok">ひも付ける</button></div>`);
   const label = () => { $('#ok').textContent = sel.size ? `ひも付ける（${sel.size}点）` : 'ひも付ける'; };
   const draw = () => {
-    const q = ($('#lq').value||'').normalize('NFKC').trim().toLowerCase();
-    const list = S.works.concat(S.others||[]).filter(w => !linked.has(w['作品番号']) && (!q || [w['作品番号'], w['作品名'], w['作品名メモ'], w['制作年'], w['シリーズ'], isOtNo(w['作品番号']) ? w['種別'] : ''].join(' ').normalize('NFKC').toLowerCase().includes(q))).slice(0, 80);
+    const q = ($('#lq').value||'').normalize('NFKC').replace(ITJ_RE, itjC).trim().toLowerCase();
+    const list = S.works.concat(S.others||[]).filter(w => !linked.has(w['作品番号']) && (!q || [w['作品番号'], w['作品名'], w['作品名メモ'], w['制作年'], w['シリーズ'], isOtNo(w['作品番号']) ? w['種別'] : ''].join(' ').normalize('NFKC').replace(ITJ_RE, itjC).toLowerCase().includes(q))).slice(0, 80);
     const nl = w => (isOtNo(w['作品番号']) ? '' : 'No.') + esc(w['作品番号']);
     $('#lres').innerHTML = list.map(w => `<button type="button" class="pr ${sel.has(w['作品番号'])?'on':''}" data-pno="${esc(w['作品番号'])}"><span class="th">${(photoBy[w['作品番号']]||[]).length ? thumbHTML(w['作品番号'],200) : nl(w)}</span><span class="tx"><b>${nl(w)}</b>　${esc(w['作品名']||(isOtNo(w['作品番号']) ? w['種別'] + '（名前なし）' : '無題'))}<small>${esc(w['制作年']||'')}</small></span><span class="ck">✓</span></button>`).join('') || '<p class="muted">見つかりません</p>';
     hydrate($('#lres'));
@@ -8250,9 +8253,9 @@ function chronoItemHTML(it){
 /* 年表のしぼりこみ：年（1965・196→1960年代・昭和40・平成2・42歳）なら、その年の出来事を全部。ほかは出来事の名前・会場・相手先・作品名に含まれるもの */
 const chronoTxt = it => { if (it.k === 'ex') { const x = it.o; return [x['名称'], x['会場'], x['都市'], x['種類'], x['主催']].join(' '); } if (it.k === 'pb') { const x = it.o; return [x['タイトル'], x['発行元'], x['種類'], x['著者・編者']].join(' '); }
   if (it.k === 'make') return '制作 ' + it.list.map(w => [w['作品名'], w['作品番号']].join(' ')).join(' '); const v = it.o || it; return [v.t, v.pl].concat((v.nos || []).map(no => ((workOf(no) || {})['作品名'] || '') + ' ' + no)).join(' '); };
-function chronoFilter(Y){ const q0 = String(S.cq || '').normalize('NFKC').trim(); if (!q0) return Y; const q = q0.toLowerCase(); let ym = null, m;
+function chronoFilter(Y){ const q0 = String(S.cq || '').normalize('NFKC').replace(ITJ_RE, itjC).trim(); if (!q0) return Y; const q = q0.toLowerCase(); let ym = null, m;
   if ((m = /^(\d{3,4})年?代?$/.exec(q))) ym = y => y.startsWith(m[1]); else if ((m = /^昭和(\d{1,2})年?$/.exec(q))) ym = y => +y === 1925 + +m[1]; else if ((m = /^平成(\d{1,2})年?$/.exec(q))) ym = y => +y === 1988 + +m[1]; else if ((m = /^(\d{1,3})歳$/.exec(q))) ym = y => +y === BORN + +m[1];
-  const out = {}; Object.keys(Y).forEach(y => { const L = ym ? (ym(y) ? Y[y] : []) : Y[y].filter(it => chronoTxt(it).normalize('NFKC').toLowerCase().includes(q)); if (L.length) out[y] = L; }); return out; }
+  const out = {}; Object.keys(Y).forEach(y => { const L = ym ? (ym(y) ? Y[y] : []) : Y[y].filter(it => chronoTxt(it).normalize('NFKC').replace(ITJ_RE, itjC).toLowerCase().includes(q)); if (L.length) out[y] = L; }); return out; }
 function renderChrono(){
   const Y = chronoFilter(chronoItems());
   const years = Object.keys(Y).filter(y => y!=='年不明').sort();
@@ -10259,8 +10262,8 @@ function renderOtList(){
   drawOtList();
 }
 function drawOtList(){
-  const q = S.oq.normalize('NFKC').trim().toLowerCase();
-  const list = S.others.filter(x => (S.otk==='すべて' || (x['種別']||'その他')===S.otk) && (!q || [x['作品名'], x['作品名メモ'], x['制作年'], x['画材'], x['所在'], x['所在区分'], x['補足'], x['作品番号']].join(' ').normalize('NFKC').toLowerCase().includes(q)));
+  const q = S.oq.normalize('NFKC').replace(ITJ_RE, itjC).trim().toLowerCase();
+  const list = S.others.filter(x => (S.otk==='すべて' || (x['種別']||'その他')===S.otk) && (!q || [x['作品名'], x['作品名メモ'], x['制作年'], x['画材'], x['所在'], x['所在区分'], x['補足'], x['作品番号']].join(' ').normalize('NFKC').replace(ITJ_RE, itjC).toLowerCase().includes(q)));
   S.osort = S.osort || 'rand'; // 並び順（作品アルバムと同じ）
   if (S.osort==='rand') { const R = drawOtList.rk || (drawOtList.rk = {}), k = no => R[no] === undefined ? (R[no] = Math.random()) : R[no]; list.sort((x,y) => (photoBy[x['作品番号']] ? 0 : 1) - (photoBy[y['作品番号']] ? 0 : 1) || k(x['作品番号']) - k(y['作品番号'])); }
   else if (S.osort==='no') list.sort((x,y) => String(x['作品番号']).localeCompare(String(y['作品番号']), 'ja', {numeric:true}));
@@ -12036,9 +12039,9 @@ function relOf(id){ let x;
   if ((x = (S.pubs||[]).find(p => p['資料ID']===id))) return {k:'pb', id, ic:'本', label:'画集・本：' + (x['タイトル']||id)};
   if ((x = docById(id))) return {k:'doc', id, ic:'書', label:'書類：' + docTitle(x)};
   return null; }
-function relHits(v){ const q = String(v||'').normalize('NFKC').trim().toLowerCase(); if (!q) return [];
+function relHits(v){ const q = String(v||'').normalize('NFKC').replace(ITJ_RE, itjC).trim().toLowerCase(); if (!q) return [];
   const all = [].concat((S.exhibits||[]).map(e => e['展覧会ID']), (S.pubs||[]).map(p => p['資料ID']), (S.docs||[]).map(d => d['書類ID'])).map(relOf).filter(Boolean);
-  return all.filter(r => (r.id + ' ' + r.label).normalize('NFKC').toLowerCase().includes(q)).slice(0, 8); }
+  return all.filter(r => (r.id + ' ' + r.label).normalize('NFKC').replace(ITJ_RE, itjC).toLowerCase().includes(q)).slice(0, 8); }
 document.addEventListener('input', e => { const el = e.target; if (!el.matches || !el.matches('.mmrin')) return;
   const row = el.closest('.mmwrow') || el; let box = row.nextElementSibling;
   if (!box || !box.classList.contains('wsug')) { box = document.createElement('div'); box.className = 'wsug'; row.after(box); }
@@ -12629,8 +12632,8 @@ function lySlotDraw(){ const el = $('#lyss'); if (!el || !LYE) return; const r =
 function lyRead(){ const d = LYE.d, n = id => { const e = $('#' + id); if (!e) return null; const x = parseFloat(String(e.value || '').normalize('NFKC')); return x > 0 ? Math.round(x * 10) / 10 : null; };
   const h = n('lyH'), w = n('lyW'); if (h) d.h = h; if (w) d.w = w; const es = $('#lyEst'); if (es) d.est = es.checked || undefined; const m = $('#lyM'); if (m) d.m = m.value.trim() || undefined; const to = $('#lyTo'); if (to) d.to = to.value.trim() || undefined;
   if (!d.est) delete d.est; if (!d.m) delete d.m; if (!d.to || d.st !== '譲渡') delete d.to; if (!d.st) delete d.st; if (!d.no) delete d.no; if (!d.j) delete d.j; return d; }
-function lyFindW(q, out, id, mode){ if (!out) return; q = String(q || '').normalize('NFKC').trim().toLowerCase(); if (!q) { out.innerHTML = ''; return; } const qn = q.replace(/^no\.?\s*/, ''), have = new Set(lyMembers(lyBody(lyRow(id))).map(m => m.no));
-  const L = (S.works || []).concat(S.others || []).filter(w => { const no = String(w['作品番号']); if (have.has(no) || w['所在区分'] === '統合済み') return false; return no.toLowerCase().includes(qn) || String(w['作品名'] || '').normalize('NFKC').toLowerCase().includes(q); }).slice(0, 20);
+function lyFindW(q, out, id, mode){ if (!out) return; q = String(q || '').normalize('NFKC').replace(ITJ_RE, itjC).trim().toLowerCase(); if (!q) { out.innerHTML = ''; return; } const qn = q.replace(/^no\.?\s*/, ''), have = new Set(lyMembers(lyBody(lyRow(id))).map(m => m.no));
+  const L = (S.works || []).concat(S.others || []).filter(w => { const no = String(w['作品番号']); if (have.has(no) || w['所在区分'] === '統合済み') return false; return no.toLowerCase().includes(qn) || String(w['作品名'] || '').normalize('NFKC').replace(ITJ_RE, itjC).toLowerCase().includes(q); }).slice(0, 20);
   out.innerHTML = L.length ? L.map(w => { const no = String(w['作品番号']); return `<button type="button" data-${mode === 'pick' ? 'lypick' : 'lymput'}="${esc(no)}">${lyThumb(no)}<span><b>${esc(nol(no))} ${esc(w['作品名'] || '無題')}</b><small>${esc([w['制作年'], szShort(w, ' cm')].filter(Boolean).join('・'))}</small><small>${esc(lyLocW(w))}</small></span></button>`; }).join('') : '<p class="hint">見つかりません（もう作品群にある作品は出ません）</p>'; hydrate(out); }
 async function lySlotSave(){ if (!LYE) return; const d = lyRead(), id = LYE.id, o = lyClone(lyBody(lyRow(id))), f = lyFind(o, LYE.sid); if (!f) return;
   f.w.slots[f.i] = d; if (d.no && !o.works.includes(String(d.no))) o.works.push(String(d.no)); const lab = lyLab(f.w, f.i);
@@ -12808,8 +12811,8 @@ function grpDraw(){ const el = $('#gped'); if (!el || !GE) return; const sl = gr
     <div class="btns"><button type="button" class="primary" data-gpsave>保存</button><button type="button" data-close>やめる</button>${GE.id ? '<button type="button" class="danger" data-gpdel>組を解く</button>' : ''}</div>`;
   hydrate(el); const q = $('#gpQ'); if (q) q.oninput = () => grpFind(q.value); const ni = $('#gpName'); if (ni) ni.oninput = () => { GE.name = ni.value; }; }
 function grpDrawPrev(){ const w = document.querySelector('#gped .gpwrap'); if (!w || !GE) return; w.innerHTML = grpPrevHTML(grpSlots(GE.list), { edit: 1, sel: GE.sel, gap: GE.gap }); hydrate(w); }
-function grpFind(q){ const out = $('#gpRes'); if (!out || !GE) return; q = String(q || '').normalize('NFKC').trim().toLowerCase(); if (!q) { out.innerHTML = ''; return; } const qn = q.replace(/^no\.?\s*/, '');
-  const inL = new Set(GE.list.filter(Boolean)), L = (S.works || []).filter(w => { const no = String(w['作品番号']), g = grpOf(no); if (inL.has(no) || (g && g['組ID'] !== GE.id)) return false; return no.toLowerCase().includes(qn) || String(w['作品名'] || '').normalize('NFKC').toLowerCase().includes(q); }).slice(0, 12);
+function grpFind(q){ const out = $('#gpRes'); if (!out || !GE) return; q = String(q || '').normalize('NFKC').replace(ITJ_RE, itjC).trim().toLowerCase(); if (!q) { out.innerHTML = ''; return; } const qn = q.replace(/^no\.?\s*/, '');
+  const inL = new Set(GE.list.filter(Boolean)), L = (S.works || []).filter(w => { const no = String(w['作品番号']), g = grpOf(no); if (inL.has(no) || (g && g['組ID'] !== GE.id)) return false; return no.toLowerCase().includes(qn) || String(w['作品名'] || '').normalize('NFKC').replace(ITJ_RE, itjC).toLowerCase().includes(q); }).slice(0, 12);
   out.innerHTML = L.length ? L.map(w => { const no = String(w['作品番号']), p = (photoBy[no] || [])[0]; return `<button type="button" data-gpput="${esc(no)}">${p ? thImg0(p['ファイルID'], 400) : '<span class="nph"></span>'}<span><b>No.${esc(no)}</b> ${esc(w['作品名'] || '無題')}<small>${esc([w['制作年'], szShort(w, ' cm')].filter(Boolean).join('・'))}</small></span></button>`; }).join('') : '<p class="hint">見つかりません（ほかの組に入っている作品は出ません）</p>'; hydrate(out); }
 async function grpSave(del){ if (!GE) return; const name = String((($('#gpName') || {}).value) || GE.name || '').trim(), list = GE.list.slice();
   if (!del && !list.some(Boolean)) return alert('台帳の作品を1つ以上入れてください');
