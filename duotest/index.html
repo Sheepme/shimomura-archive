@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>画面のしらべ</title>
+<style>
+html,body{margin:0;font:16px/1.6 -apple-system,sans-serif;background:#f6f3ee;color:#222}
+#sa{position:fixed;inset:0;pointer-events:none;border-style:solid;border-color:rgba(255,80,80,.35);
+ border-width:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#box{padding:calc(env(safe-area-inset-top) + 20px) 20px 40px}
+td{padding:2px 10px 2px 0;vertical-align:top}td:first-child{color:#777;white-space:nowrap}
+.c{position:fixed;width:44px;height:44px;border-radius:50%;background:#2a6;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+</style></head><body>
+<div id="sa"></div>
+<div id="box"><h2 style="margin:0 0 8px">画面のしらべ</h2><p style="margin:0 0 12px">この画面のスクリーンショットを、たたんだとき・開いたときの2枚送ってください。</p><table id="t"></table></div>
+<div class="c" style="left:12px;bottom:10px">左下</div><div class="c" style="right:12px;bottom:10px">右下</div>
+<div class="c" style="left:12px;top:10px">左上</div><div class="c" style="right:12px;top:10px">右上</div>
+<script>
+function sa(p){var d=document.createElement('div');d.style.cssText='position:fixed;'+p+':env(safe-area-inset-'+p+')';document.body.appendChild(d);var cs=getComputedStyle(d)[p];d.remove();return cs}
+function show(){var v=window.visualViewport||{},r=[
+['UA',navigator.userAgent],['画面の幅×高さ',innerWidth+' × '+innerHeight],['screen',screen.width+' × '+screen.height],
+['倍率 dpr',devicePixelRatio],['visualViewport',(v.width|0)+' × '+(v.height|0)+'（上 '+(v.offsetTop|0)+'・倍率 '+(v.scale||'')+'）'],
+['安全な余白 上・右・下・左',sa('top')+'・'+sa('right')+'・'+sa('bottom')+'・'+sa('left')],
+['タッチ点',navigator.maxTouchPoints],['ホーム画面のアプリ',!!(navigator.standalone||matchMedia('(display-mode: standalone)').matches)],
+['ポインタ',matchMedia('(pointer:coarse)').matches?'指':'マウス'],['向き',(screen.orientation||{}).type||'']];
+document.getElementById('t').innerHTML=r.map(function(x){return '<tr><td>'+x[0]+'</td><td>'+String(x[1]).replace(/</g,'&lt;')+'</td></tr>'}).join('')}
+show();addEventListener('resize',show);if(window.visualViewport)visualViewport.addEventListener('resize',show);
+</script></body></html>
