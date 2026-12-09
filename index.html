@@ -101,6 +101,19 @@
   T.mini = Math.min(screen.width, screen.height) < 800; T.def = T.mini ? 1.15 : 1; var v = null; try { v = localStorage.getItem('smr_tz'); } catch(e){}
   T.k = v ? +v : T.def; if (!(T.k >= 1 && T.k <= 1.5)) T.k = 1;
 } catch(e){} })();</script>
+<script>/* iPhone Duo（たためる iPhone）：外側（たたんだ画面）約 466×678・内側（開いた画面）約 626×890（12/10 開発 v31 本人）。
+   外側は見るだけ（編集しない）。内側は iPad mini と同じ並び（幅 600 から「タブレット」の並び）。
+   html.duo／duoout／duoin を付け、たたむ・開くたびに付け直す。試すときは localStorage の smr_duo を '1' に */
+(function(){ var D = window.DUO = { on: false, out: false, inn: false };
+  function upd(){ try {
+    var ua = navigator.userAgent, s = Math.min(innerWidth, innerHeight), ss = Math.min(screen.width, screen.height), f = false;
+    try { f = localStorage.getItem('smr_duo') === '1'; } catch(e){}
+    var ph = /iPhone/.test(ua), pad = /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    D.on = f || (ph && Math.max(s, ss) >= 450) || (pad && ss < 700); D.out = D.on && s < 560; D.inn = D.on && !D.out;
+    var c = document.documentElement.classList; c.toggle('duo', D.on); c.toggle('duoout', D.out); c.toggle('duoin', D.inn);
+  } catch(e){} }
+  upd(); addEventListener('resize', upd); addEventListener('orientationchange', upd);
+})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <script>try{history.scrollRestoration='manual';}catch(e){}try{if(navigator.standalone||matchMedia('(display-mode: standalone)').matches)document.documentElement.classList.add('sa');}catch(e){}</script>
@@ -180,7 +193,7 @@ main{padding:28px 20px calc(var(--nav) + 40px);max-width:1200px;margin:0 auto}
 
 /* アルバム */
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 18px}
-@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 32px}}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 32px}}
 @media(min-width:1050px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .tile{display:block;width:100%;background:none;border:0;padding:0;text-align:left;border-radius:0;align-self:start;vertical-align:top}
 .tile .ph{aspect-ratio:4/5;background:var(--wash);display:flex;align-items:center;justify-content:center;color:var(--faint);font-size:14px;letter-spacing:.1em;overflow:hidden;padding:10%}
@@ -228,7 +241,7 @@ nav button.on:after{content:"";position:absolute;top:0;left:30%;right:30%;height
 .gallery .kind{position:absolute;left:12px;bottom:10px;color:var(--sub);font-size:13px;letter-spacing:.18em}
 .nophoto{background:var(--wash);padding:56px 20px;text-align:center;color:var(--sub);font-size:17px}
 .title{margin:32px 0 6px;font-size:34px;line-height:1.2}
-@media(min-width:700px){.title{font-size:42px}}
+@media(min-width:600px){.title{font-size:42px}}
 .subtitle{color:var(--sub);font-size:17px}
 .tombstone{margin-top:14px;color:var(--ink);font-size:18px;line-height:1.8}
 .tombstone span{color:var(--sub)}
@@ -295,7 +308,7 @@ html,body{touch-action:pan-x pan-y}.docview,.docview *{touch-action:pan-x pan-y}
 .chead h2{font-size:34px;margin-top:6px}
 .csub{color:var(--sub);font-size:16px;margin:6px 0 0}
 .cy{display:grid;grid-template-columns:1fr;gap:6px;border-top:1px solid var(--ink);padding:18px 0 22px;margin-top:22px}
-@media(min-width:700px){.cy{grid-template-columns:6.5em 1fr;gap:28px}}
+@media(min-width:600px){.cy{grid-template-columns:6.5em 1fr;gap:28px}}
 .cyy{font:500 34px/1 var(--serif);letter-spacing:.02em}
 .cy>*,.ce,.ce>li{min-width:0;max-width:100%}
 .cy{position:relative}
@@ -304,7 +317,7 @@ html,body{touch-action:pan-x pan-y}.docview,.docview *{touch-action:pan-x pan-y}
 .cyh .cage{position:static}
 .cyh::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:calc(var(--stkx,0px) + 1px);background:color-mix(in srgb,var(--bg) 94%,transparent);pointer-events:none}
 .cyh .cyy{font-size:34px;line-height:1.1}
-@media(min-width:700px){.cyh{flex-direction:column;align-items:flex-start;gap:6px}}
+@media(min-width:600px){.cyh{flex-direction:column;align-items:flex-start;gap:6px}}
 .ci.cr,.ce>li.cr{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:14px;align-items:start}
 .cd{font:500 18px/1.35 var(--serif);color:var(--ink);padding-top:1px}
 .cd small{display:block;font:400 14px/1.4 var(--sans);color:var(--sub)}
@@ -445,7 +458,7 @@ svg .lyb.c-none{fill:var(--paper);stroke:var(--sub);stroke-dasharray:5 4}svg .ly
 .sheet{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.28);display:flex;align-items:flex-end;justify-content:center}
 .sheet{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100%)}
 .sheet .box{background:var(--paper);width:100%;max-width:600px;max-height:min(92vh, calc(var(--vvh,100vh) - 12px - var(--tb)));overflow-y:auto;overscroll-behavior:contain;padding:28px 22px calc(24px + env(safe-area-inset-bottom))}
-@media(min-width:700px){.sheet{align-items:center}.sheet .box{padding:40px}}
+@media(min-width:600px){.sheet{align-items:center}.sheet .box{padding:40px}}
 .box h3{font-size:27px;margin-bottom:6px}
 .box .hint{color:var(--sub);font-size:16px;margin:0 0 20px}
 .field{margin:22px 0}
@@ -619,7 +632,7 @@ nav button.on:after{display:none}
 .gallery .kind{letter-spacing:0;font-size:12px}
 .nophoto{border-radius:var(--r)}
 .title{font-size:26px;font-weight:700;margin:22px 0 4px;line-height:1.35}
-@media(min-width:700px){.title{font-size:32px}}
+@media(min-width:600px){.title{font-size:32px}}
 .tombstone{font-size:16px;color:var(--sub);margin-top:8px}
 .loc{border:0;background:var(--wash);border-radius:var(--r);padding:14px 16px;margin-top:20px;align-items:center}
 .loc .lk{letter-spacing:0;text-transform:none;font-size:13px}
@@ -639,7 +652,7 @@ dl.info dd{font-size:16px}
 .golink{border-bottom:0;color:#0a66c2;font-size:14px;letter-spacing:0}
 /* 入力画面 */
 .sheet .box{border-radius:12px 12px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom))}
-@media(min-width:700px){.sheet .box{border-radius:12px}}
+@media(min-width:600px){.sheet .box{border-radius:12px}}
 .field label{letter-spacing:0;font-size:13px;font-weight:600}
 .field input,.field select,.field textarea{border:1px solid var(--line);border-radius:6px;padding:11px 14px;font-size:17px;background:var(--paper)}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--ink)}
@@ -656,7 +669,7 @@ dl.info dd{font-size:16px}
 .chead h2{font-size:24px;margin-top:0}
 .csub{font-size:14px}
 .cy{border-top:1px solid var(--line);padding:16px 0 8px;margin-top:8px;gap:2px}
-@media(min-width:700px){.cy{grid-template-columns:6.2em minmax(0,1fr);gap:20px}}
+@media(min-width:600px){.cy{grid-template-columns:6.2em minmax(0,1fr);gap:20px}}
 .cyy{font:700 24px/1.2 var(--sans);letter-spacing:0}
 .cage{top:22px;font-size:13px;letter-spacing:0}
 .ce>li{padding:12px 0;border-bottom:1px solid var(--line)}
@@ -742,7 +755,7 @@ html,body{overflow-x:clip;max-width:100%}
 .modebtn svg{width:19px;height:19px}
 .modebtn.on{background:var(--edit);border-color:var(--edit);color:#fff}
 .mas{display:flex;align-items:flex-start;gap:16px} /* スマホの2・3列：列のあいだ＝画面の左右の余白（16px）。4列以上（dense）は今のまま（10/6 本人） */
-@media(min-width:700px){.mas{gap:28px}}
+@media(min-width:600px){.mas{gap:28px}}
 .mcol{flex:1;min-width:0;display:flex;flex-direction:column;gap:22px}
 .mas.mid{gap:16px}.mas.mid .mcol{gap:14px}.mas.mid .tile .cap{padding-top:6px}.mas.mid .tile .tt{font-size:13px}.mas.mid .tile .no{font-size:11px}
 .mright{display:flex;align-items:center;gap:8px;min-width:0}
@@ -757,7 +770,7 @@ html,body{overflow-x:clip;max-width:100%}
 .mas .tile img:not([src]){aspect-ratio:4/5;background:var(--wash)}
 .mas .tile .ph.noph{aspect-ratio:4/3;background:var(--wash);padding:8%;border-radius:var(--r,10px)}
 .mas .tile .cap{padding-top:8px}
-@media(max-width:699px){.mas .mcol,.mas.mid .mcol{gap:16px}.mas .tile .cap,.mas.mid .tile .cap{padding-top:4px}.mas.mid .tile .no,.mas.mid .tile .tt{line-height:1.2}.mas .tile .no{line-height:1.2}.mas .tile .tt{line-height:1.25}} /* 番号と題名を少し近づける（10/6 本人） */ /* スマホの2・3列：写真と番号は 4px でくっつけ、題名から次の写真までは列のあいだと同じ 16px（題名がどの写真のものか分かるように。10/6 本人） */
+@media(max-width:599px){.mas .mcol,.mas.mid .mcol{gap:16px}.mas .tile .cap,.mas.mid .tile .cap{padding-top:4px}.mas.mid .tile .no,.mas.mid .tile .tt{line-height:1.2}.mas .tile .no{line-height:1.2}.mas .tile .tt{line-height:1.25}} /* 番号と題名を少し近づける（10/6 本人） */ /* スマホの2・3列：写真と番号は 4px でくっつけ、題名から次の写真までは列のあいだと同じ 16px（題名がどの写真のものか分かるように。10/6 本人） */
 .mas .tile .ph,.mas .tile img,.mas .tile .ph.noph,.mas.dense .tile img{border-radius:var(--mr,10px)!important}
 #wseg button{white-space:nowrap}
 .info dd{overflow-wrap:anywhere}
@@ -851,7 +864,7 @@ html[data-theme=dark] .wm{filter:none}
 .ban b{font-size:17px;margin-top:10px}.ban small{font-size:13px;color:var(--sub)}
 .ban-works{grid-column:1/-1;min-height:100px;background:var(--ink);color:var(--inv)}.ban-works small{color:inherit;opacity:.7}.ban-works .bi{background:rgba(255,255,255,.14)}
 .tourlink{display:block;margin:28px auto 0;border:0;background:none;color:var(--sub);font-size:15px;text-decoration:underline;text-underline-offset:3px}
-@media(min-width:700px){.bans{grid-template-columns:repeat(3,1fr)}.ban-works{grid-column:auto}}
+@media(min-width:600px){.bans{grid-template-columns:repeat(3,1fr)}.ban-works{grid-column:auto}}
 /* 場所の確認 */
 .locok{display:flex;align-items:center;gap:12px;margin:10px 0 0;padding:12px 14px;border:1px dashed var(--line);border-radius:10px;font-size:16px;cursor:pointer}
 .locok input{width:24px;height:24px;flex:none;accent-color:var(--ok)}
@@ -1017,7 +1030,7 @@ html[data-theme=dark] .qzstar{color:#f2c464}
 .bsbar{display:block;width:100%;height:6px;border-radius:3px;background:var(--wash);overflow:hidden}.bsbar i{display:block;height:100%;background:#2e9d6a;border-radius:3px}
 .bst em{font-style:normal;font-size:12px;color:var(--edit);font-weight:600}
 .ivbtns{display:grid;grid-template-columns:1fr;gap:8px;margin:0 0 18px}.ivbtns .ivbtn{margin:0}
-@media(min-width:700px){.ivbtns{grid-template-columns:1fr 1fr}}
+@media(min-width:600px){.ivbtns{grid-template-columns:1fr 1fr}}
 .brief{position:fixed;inset:0;z-index:118;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:130px}
 .brbar{position:sticky;top:0;display:flex;align-items:center;gap:14px;padding:12px 16px;background:var(--glass);backdrop-filter:blur(8px);font-weight:700;z-index:2}
 html.sa .brbar{padding-top:calc(var(--cap) + 12px)}
@@ -1249,7 +1262,7 @@ nav.fmask .ic svg{fill:#fff;stroke:none}
 #aip .ask textarea{font-size:17px}
 #aip .ask button{background:linear-gradient(135deg,#6d5bf5,#2aa7c4)}
 #aip .ask button:disabled{background:#cfcfcf}
-@media(max-width:700px){
+@media(max-width:600px){
   .aip{left:8px;right:8px;width:auto;top:calc(8px + env(safe-area-inset-top));height:auto;bottom:calc(var(--nav) + 26px + env(safe-area-inset-bottom))}
   .aip::after{right:34px}
 }
@@ -1320,7 +1333,7 @@ html.sa .viewer{padding-top:calc(60px + var(--cap))}
 html.sa .vclose{top:calc(12px + var(--cap))}
 html.sa .quiz{border-top:var(--cap) solid var(--bg)}
 html.sa .toast{top:calc(14px + var(--cap))}
-@media(max-width:700px){ html.sa .aip{top:calc(8px + var(--cap))} }
+@media(max-width:600px){ html.sa .aip{top:calc(8px + var(--cap))} }
 /* ホーム画面アプリで上の帯（読み込み中など）が出ているとき：帯が上の白い部分も覆い、その分だけ全体を下げる */
 /* ホーム画面アプリ：帯は上の余白（--cap）の位置にそのまま重ねる。帯が出ている間はその余白を詰めるので、白いすき間も画面のずれも出ない */
 html.sa.tb{--tb:40px}
@@ -1353,6 +1366,7 @@ header{background:var(--glass);-webkit-backdrop-filter:saturate(160%) blur(16px)
 #finder .chips,#chronobar .chips{padding-top:4px}
 #finder:empty,#chronobar:empty{display:none}
 /* 下の検索と質問 */
+html.duo body:not(.searching):not(.wide):not(.wideoff) .cbar{left:max(24px,calc(12px + env(safe-area-inset-left)));right:max(24px,calc(12px + env(safe-area-inset-right)));bottom:max(calc(10px + env(safe-area-inset-bottom)),22px)} /* iPhone Duo：角の丸みが大きいので、端から離す（12/10 開発 v31） */
 .cbar{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:50;display:flex;align-items:center;gap:8px;max-width:720px;margin:0 auto}
 .cbin{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:52px;padding:0 8px 0 16px;border-radius:26px;background:var(--paper);border:1px solid var(--line);box-shadow:0 6px 24px -8px rgba(0,0,0,.18)}
 .cbin>svg{width:20px;height:20px;fill:none;stroke:var(--faint);stroke-width:1.9;stroke-linecap:round;flex:none}
@@ -1432,7 +1446,7 @@ body.hidebar .appbar,body.kbopen:has(#sheet:not(.hidden)) .appbar{opacity:0;poin
 .appbar{transition:top .25s ease,left .22s ease,translate .22s ease,opacity .15s}
 .sheet .box{max-height:min(92vh, calc(var(--vvh,100vh) - 12px - var(--tb) - 70px))}
 body.kbopen .sheet .box{max-height:calc(var(--vvh,100vh) - 12px)}
-@media(max-width:700px){ .aip,html.sa .aip{top:calc(var(--tb) + var(--cap) + 68px)} }
+@media(max-width:600px){ .aip,html.sa .aip{top:calc(var(--tb) + var(--cap) + 68px)} }
 /* Claudeのアプリと同じ：半透明のガラス（後ろがぼける）＋うっすら光る縁 */
 :root{--gl:rgba(255,255,255,.86);--gl-b:rgba(20,20,19,.08);--gl-s:0 0 14px rgba(0,0,0,.12)}
 html[data-theme=dark]{--gl:rgba(52,52,50,.88);--gl-b:rgba(255,255,255,.14);--gl-s:0 0 16px rgba(0,0,0,.45)}
@@ -1462,7 +1476,7 @@ html.iosw #main section.cy>.cyh{position:relative!important;top:auto!important;t
 html.iosw body:not(.zz1):not(.zz2):not(.zz3) #top .chips.stk:not(.stkfx){top:auto!important}
 .cy{grid-template-columns:1fr!important;gap:10px!important;padding-top:10px!important;margin-top:18px!important;border-top:0!important}
 .cy::before{display:none!important}
-@media(min-width:700px){.cy>.ce{padding-top:0!important}}
+@media(min-width:600px){.cy>.ce{padding-top:0!important}}
 .cyh{position:relative!important;top:auto!important;z-index:6;display:flex!important;flex-direction:row!important;align-items:center!important;height:46px;margin:0!important;padding:0!important;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border:0!important;width:auto}
 .cyh::after{content:'';position:absolute;left:-100vw;right:-100vw;top:50%;height:2.5px;margin-top:-1.25px;background:color-mix(in srgb,var(--ink) 30%,transparent);z-index:0;pointer-events:none}
 .cyh::before{content:'';display:none;position:absolute;left:-100vw;right:-100vw;bottom:50%;height:calc(var(--stk,0px) + 40px);background:color-mix(in srgb,var(--bg) 55%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);z-index:0;pointer-events:none}
@@ -1586,14 +1600,14 @@ body[data-pv=list] main#main{padding-top:0!important}
 body[data-pv=list] .mcl .row{margin:0 calc(-1 * var(--gx));padding-left:var(--gx);padding-right:var(--gx);width:auto;box-sizing:border-box}
 /* ===== 年：カプセルをやめて「年の列」と「項目の列」に分ける ===== */
 :root{--ycol:62px}
-@media(min-width:700px){ :root{--ycol:120px} }
+@media(min-width:600px){ :root{--ycol:120px} }
 #main section.cy{display:grid!important;grid-template-columns:var(--ycol) minmax(0,1fr)!important;gap:0 14px!important;margin:0 calc(-1 * var(--gx))!important;padding:14px var(--gx) 16px!important;border-top:1px solid var(--line)!important}
 #main section.cy>.cyh{position:sticky!important;top:calc(var(--rowtop,0px) + var(--rowh,0px) + 12px)!important;align-self:start!important;height:auto!important;display:block!important;background:none!important;padding:0!important;margin:0!important;z-index:1;visibility:visible!important;transition:top .25s ease}
 #main section.cy>.cyh::after,#main section.cy>.cyh::before{display:none!important}
 html body #main section.cy .cyp{display:flex!important;flex-direction:column;align-items:flex-start;gap:3px;height:auto!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:var(--ink)!important}
 html body #main section.cy .cyy{font:700 20px/1.1 var(--sans)!important;margin:0!important;color:var(--ink)!important;letter-spacing:.01em}
 html body #main section.cy .cage{font-size:12px!important;color:var(--sub)!important;opacity:1!important}
-@media(min-width:700px){ html body #main section.cy .cyy{font-size:26px!important} html body #main section.cy .cage{font-size:13px!important} }
+@media(min-width:600px){ html body #main section.cy .cyy{font-size:26px!important} html body #main section.cy .cage{font-size:13px!important} }
 #main section.cy>ul.ce{margin:0!important;min-width:0}
 #main section.cy .ce>li:first-child{padding-top:2px!important}
 #main section.cy .ce>li:last-child{border-bottom:0!important;padding-bottom:0!important}
@@ -2723,7 +2737,7 @@ body.qcopen #bigwait{visibility:visible!important}body.bbig #toast.tmsg:not(.hid
 /* ---- 家族に送る・届いたもの（10/6 開発 v9） ---- */
 .shs{position:fixed;inset:0;z-index:9500;background:rgba(0,0,0,.36);display:flex;align-items:flex-end;justify-content:center;-webkit-tap-highlight-color:transparent}
 .shs-box{width:100%;max-width:520px;max-height:92%;overflow:auto;background:var(--paper);color:var(--ink);border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.18)}
-@media(min-width:700px){.shs{align-items:center}.shs-box{border-radius:18px}}
+@media(min-width:600px){.shs{align-items:center}.shs-box{border-radius:18px}}
 .shs-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.shs-hd b{font-size:20px}
 .shs-x{border:0;background:none;font-size:22px;line-height:1;padding:6px 8px;color:var(--sub)}
 .shs-w{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px;margin-bottom:14px}
@@ -3116,7 +3130,7 @@ const today = () => { const d=new Date(); return d.getFullYear()+'年'+(d.getMon
 
 /* ---------- サーバー呼び出し ---------- */
 const NO_TOKEN = ['startLogin','login','appBuild'];
-const BUILD = '6fcf869291', APP_URL = location.origin + location.pathname;
+const BUILD = '72871b4ffd', APP_URL = location.origin + location.pathname;
 let lastBuildChk = 0;
 function checkBuild(){
   if (!BUILD || BUILD.indexOf('<') === 0 || $('#updBar')) return; const n = Date.now(); if (n - lastBuildChk < 60000) return; lastBuildChk = n;
@@ -3520,7 +3534,8 @@ function setData(d){ shTake(d); if (S.upd) S.upd.t = 0; try { if (d && d.docs &&
   Object.assign(S, {works:d.works, events:d.events, photos:d.photos, places:d.places, museums:d.museums||[], exhibits:d.exhibits||[], pubs:d.pubs||[], others:d.others||[], docs:d.docs||[], finds:d.finds||[], lits:d.lits||[], quiz:d.quiz||[], venues:d.venues||[], memos:d.memos||[], faces:d.faces||[], faceInfo:d.faceInfo||{}, sign:d.sign||'', memoChecker:d.memoChecker||'直美', marks:d.marks||[], pimg:d.pimg||S.pimg||[], hist:Array.isArray(d.hist) ? d.hist : (S.hist || null), autoc:Array.isArray(d.autoc) ? d.autoc : (S.autoc || []), groups:Array.isArray(d.groups) ? d.groups : (S.groups || []), layouts:Array.isArray(d.layouts) ? d.layouts : (S.layouts || []), slays:Array.isArray(d.slays) ? d.slays : (S.slays || []), user:d.user, ai:d.ai, aiNoLim:!!d.aiNoLim, publicView:d.publicView, gcid:d.gcid || ''}); if (S.token && !d.user) setToken(''); index(); try { pimgIndex(); } catch(e){} renderUser(); try { faceInit(); } catch(e){} try { fpInit(); } catch(e){}  try { seedFix(); } catch(e){} if (d.user) setTimeout(prefetchThumbs, 0); }
 const canRole = () => !!(S.user && ['編集','管理','かんたん編集'].includes(S.user.role)); /* かんたん編集＝直せる人（編集と同じ）。画面だけかんたん（10/9 開発 v16） */
 const isGuest = () => !!(S.user && (S.user.role === 'ゲスト' || S.gmode)); /* ゲスト（ゲストの人と、名前のメニューの「モード選択」でゲストモードにした人）：見るだけ。ホームは展示ビュー（閉じると作品アルバム）。届いたもの・確認メモ・使い方・更新記録・書類・インタビュー・Google 連携は出さない。AI に質問はできる（10/7 開発 v11 本人） */
-const canEdit = () => canRole() && !isGuest() && S.vm !== 'view';
+const duoRO = () => { const o = !!(window.DUO && DUO.out); if (!o) return false; try { return !EDM; } catch(e){ return true; } }; /* iPhone Duo の外側（たたんだ画面）は見るだけ（12/10 開発 v31） */
+const canEdit = () => canRole() && !isGuest() && S.vm !== 'view' && !duoRO();
 /* かんたん編集（権限「かんたん編集」の人と、モード選択で「かんたん編集モード」にした人）：お母さん向け。カード・確認メモ・作品を見る・探す・作品ページで直す（場所・名前・写真の追加・統合）・展示ビュー・AI・展覧会・画集・年表は残し、
    画像の編集（切り抜き・補正・回転・並べ替え・組み写真・ページの切り出し・図版の照合）、書類のハイライト、更新記録・更新履歴・届いたもの、あゆみ（出来事）の追加・直し・ひも付け、組・パーツ・セット・展示ビューの設定、まとめて編集、管理者の機能を隠す（10/9 開発 v16 本人） */
 const isEasy = () => !!(S.user && !isGuest() && S.vm !== 'view' && (S.user.role === 'かんたん編集' || S.vm === 'easy'));
@@ -3529,6 +3544,15 @@ const noLog = () => isGuest() || isViewer() || isEasy(); /* 更新記録・届�
 const canDocs = () => !!(S.user && !isGuest() && ['閲覧','編集','管理','かんたん編集'].includes(S.user.role)); /* 書類のページ（閲覧は見るだけ） */
 const fullMode = () => !isGuest() && S.vm !== 'view' && !isEasy();
 try { S.edit = localStorage.getItem('smr_edit') === '1'; } catch(e){ S.edit = false; }
+/* iPhone Duo をたたむ・開くと、直せるかどうかが変わるので描き直す（12/10 開発 v31） */
+let duoO0 = !!(window.DUO && DUO.out);
+addEventListener('resize', () => { const o = !!(window.DUO && DUO.out); if (o === duoO0) return; duoO0 = o; if (!S.user) return;
+  try { if (EDM) return; } catch(e){}
+  try { renderUser(); if (S.view !== 'ai') render(); const pg = $('#page');
+    if (S.pcur && !pg.classList.contains('hidden') && !SCR.length) { const sc = pg.scrollTop, f = ({w:openWork, ex:openEx, pb:openPb, ot:openOt, ly:openLay})[S.pcur.t]; if (f) { f(S.pcur.id, true); pg.scrollTop = sc; } }
+    edBtnSync(); } catch(e){}
+  if (o && canRole() && !isGuest()) toast('たたんだ画面では見るだけです。直すときは開いた画面で');
+});
 function toggleMode(){
   if (!S.user) return openLogin('編集するにはログインしてください');
   if (!canRole()) return alert('編集には「編集」の権限が必要です（管理者に頼んでください）');
@@ -3931,7 +3955,7 @@ function render0(){ setTimeout(() => { try { tedBar(); } catch(e){} }, 0);
       </button>`));
     S.masN = N;
     { const [a1, b1] = colRange(); $('#colPlus').disabled = N <= a1; $('#colMinus').disabled = N >= b1; }
-    html = '<div style="--mr:' + masR(N) + 'px" class="mas' + (N >= 4 && innerWidth < 700 ? ' dense' : N >= 3 && innerWidth < 700 ? ' mid' : '') + '">' + cols.map(c => '<div class="mcol">' + c.join('') + '</div>').join('') + '</div>';
+    html = '<div style="--mr:' + masR(N) + 'px" class="mas' + (N >= 4 && innerWidth < 600 ? ' dense' : N >= 3 && innerWidth < 600 ? ' mid' : '') + '">' + cols.map(c => '<div class="mcol">' + c.join('') + '</div>').join('') + '</div>';
   } else if (wideList() || (S.tedit && S.view === 'list')) { /* まとめて編集中は、スマホでも表で出す */
     html = worksTable(list);
   } else {
@@ -10280,7 +10304,7 @@ function drawOtList(){
         <div class="cap"><div class="no">${esc(no)}<span class="noyr">${esc([x['種別'], x['制作年']].filter(Boolean).join('・'))}</span></div>
         <div class="tt">${otName(x)}</div></div>
       </button>`); });
-    html += list.length ? '<div style="--mr:' + masR(N) + 'px" class="mas' + (N >= 4 && innerWidth < 700 ? ' dense' : N >= 3 && innerWidth < 700 ? ' mid' : '') + '">' + cols.map(c => '<div class="mcol">' + c.join('') + '</div>').join('') + '</div>' : '';
+    html += list.length ? '<div style="--mr:' + masR(N) + 'px" class="mas' + (N >= 4 && innerWidth < 600 ? ' dense' : N >= 3 && innerWidth < 600 ? ' mid' : '') + '">' + cols.map(c => '<div class="mcol">' + c.join('') + '</div>').join('') + '</div>' : '';
     if (canEdit()) html += '<button class="addrow" data-addk="ot" style="margin-top:28px"><span class="plus">＋</span><span>その他の作品を登録する</span></button>';
   }
   if (!list.length && !canEdit()) html += `<p class="muted" style="text-align:center;padding:40px 0">${S.others.length ? '見つかりませんでした' : 'まだ登録がありません'}</p>`;
@@ -11364,13 +11388,13 @@ $('#page').addEventListener('change', async e => {
 });
 $('#page').addEventListener('click', e => { if (e.target.closest('[data-login]')) return openLogin(); const dot = e.target.closest('[data-dot]'); if (dot){ const g = $('#page .gallery'); g.scrollTo({left: g.clientWidth * +dot.dataset.dot, behavior:'smooth'}); return; } const va = e.target.closest('[data-view]'); if (va){ e.preventDefault(); openViewer(+va.dataset.view); return; } const li = e.target.closest('li[data-ev]'); if (li && !e.target.closest('button,a,.evsrcbox')) { const g = li.querySelector('.golink[data-ex], .golink[data-pb], .golink[data-doc]'); if (g) g.click(); } })  /* 行を押す＝見る（展覧会・資料・書類のページ）。直すのは鉛筆だけ */;
 // （旧）見出しを押すと自分のメニュー → 今はページ名なので、いちばん上へスクロールに変更済み
-function masBase(){ const w = innerWidth; if (w < 700) return 2; if (w < 900) return 3; const pad = w >= 1800 ? 144 : 96; return Math.max(3, Math.floor((w - pad + 28) / 248)); }
+function masBase(){ const w = innerWidth; if (w < 600) return 2; if (w < 900) return 3; const pad = w >= 1800 ? 144 : 96; return Math.max(3, Math.floor((w - pad + 28) / 248)); }
 /* アルバムの列数：ピンチ（2本指で広げる・つまむ）で変えられる。スマホ1〜5列、タブレット2〜6列、PC2〜10列 */
-const colKey = () => 'smr_cols_' + (innerWidth < 700 ? 'm' : innerWidth < 900 ? 't' : 'd');
-const colRange = () => innerWidth < 700 ? [1, 5] : innerWidth < 900 ? [2, 6] : [2, 10];
+const colKey = () => 'smr_cols_' + (innerWidth < 600 ? 'm' : innerWidth < 900 ? 't' : 'd');
+const colRange = () => innerWidth < 600 ? [1, 5] : innerWidth < 900 ? [2, 6] : [2, 10];
 /* アルバムの角の丸み：1列の幅に合わせる（列が多く小さいほど控えめに） */
-function masR(N){ const W = (document.getElementById('main') || {}).clientWidth || innerWidth; const g = innerWidth < 700 ? (N >= 4 ? 4 : 16) : 28;
-  const cw = (W - g * (N - 1)) / Math.max(1, N); if (innerWidth < 700 && N >= 4) return Math.round(Math.min(12, Math.max(6, cw * 0.11)) * 10) / 10; /* 文字を出さない列数（dense）は、作品の境目が分かるよう角を大きく（10/8 本人） */
+function masR(N){ const W = (document.getElementById('main') || {}).clientWidth || innerWidth; const g = innerWidth < 600 ? (N >= 4 ? 4 : 16) : 28;
+  const cw = (W - g * (N - 1)) / Math.max(1, N); if (innerWidth < 600 && N >= 4) return Math.round(Math.min(12, Math.max(6, cw * 0.11)) * 10) / 10; /* 文字を出さない列数（dense）は、作品の境目が分かるよう角を大きく（10/8 本人） */
   return Math.round(Math.min(14, Math.max(3, cw * 0.05)) / 4 * 10) / 10; } /* 10/6 本人：角の丸みを半分の半分（1/4）に */
 function masN(){ const [a, b] = colRange(); let u = 0; try { u = +localStorage.getItem(colKey()) || 0; } catch (e) { } return u ? Math.min(b, Math.max(a, u)) : masBase(); }
 function setCols(d){
@@ -11422,7 +11446,7 @@ $('#askq').addEventListener('keydown', e => { if (e.key==='Enter' && !e.shiftKey
 (function(){
   const vv = window.visualViewport; if (!vv) return;
   const root = document.documentElement;
-  const fit = () => { root.style.setProperty('--vvh', vv.height + 'px'); root.style.setProperty('--vvt', vv.offsetTop + 'px');
+  const fit = () => { if (fit.w !== innerWidth) { fit.w = innerWidth; fit.base = 0; } /* 画面の幅が変わった（iPhone Duo をたたむ・開く、向きを変える）ら取り直す（12/10 開発 v31） */ root.style.setProperty('--vvh', vv.height + 'px'); root.style.setProperty('--vvt', vv.offsetTop + 'px');
     // キーボードが出ているか（iPhoneは innerHeight も一緒に縮むので、いちばん高かったときと比べる）
     const a = document.activeElement, typing = !!(a && /^(INPUT|TEXTAREA)$/.test(a.tagName));
     if (!typing) fit.base = Math.max(fit.base || 0, vv.height); else fit.base = Math.max(fit.base || 0, screen.height * 0.6);
