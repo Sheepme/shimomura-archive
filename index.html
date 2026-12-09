@@ -98,8 +98,14 @@
    はじめは viewport で画面全体を拡大したが、iPadOS 26 で上の見出しがぼやけたのでやめた（本人 23:18「ふつうならボケない」） */
 (function(){ var T = window.TZ = { ipad: false, k: 1, def: 1, mini: false, apply: function(){} }; try {
   var ua = navigator.userAgent; T.ipad = /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1); if (!T.ipad) return;
-  T.mini = Math.min(screen.width, screen.height) < 800; T.def = T.mini ? 1.15 : 1; var v = null; try { v = localStorage.getItem('smr_tz'); } catch(e){}
-  T.k = v ? +v : T.def; if (!(T.k >= 1 && T.k <= 1.5)) T.k = 1;
+  T.duo = Math.min(screen.width, screen.height) < 700; /* iPhone Duo（たためる iPhone）も iPad と同じ UA。screen は 414×896 と出る（12/10 開発 v31） */
+  T.out = function(){ return Math.min(innerWidth, innerHeight) < 560; };
+  T.key = function(){ return T.duo ? 'smr_tz_' + (T.out() ? 'o' : 'i') : 'smr_tz'; };
+  T.mini = !T.duo && Math.min(screen.width, screen.height) < 800;
+  T.load = function(){ T.def = T.duo ? (T.out() ? 1 : 1.1) : T.mini ? 1.15 : 1; var v = null; try { v = localStorage.getItem(T.key()); } catch(e){}
+    T.k = v ? +v : T.def; if (!(T.k >= 1 && T.k <= 1.5)) T.k = 1; };
+  T.load();
+  if (T.duo) addEventListener('resize', function(){ var k0 = T.k, d0 = T.def; T.load(); if (T.k !== k0 || T.def !== d0) try { T.apply(); } catch(e){} });
 } catch(e){} })();</script>
 <script>/* iPhone Duo（たためる iPhone）：外側（たたんだ画面）約 466×678・内側（開いた画面）約 626×890（12/10 開発 v31 本人）。
    外側は見るだけ（編集しない）。内側は iPad mini と同じ並び（幅 600 から「タブレット」の並び）。
@@ -3130,7 +3136,7 @@ const today = () => { const d=new Date(); return d.getFullYear()+'年'+(d.getMon
 
 /* ---------- サーバー呼び出し ---------- */
 const NO_TOKEN = ['startLogin','login','appBuild'];
-const BUILD = '72871b4ffd', APP_URL = location.origin + location.pathname;
+const BUILD = 'f24c270dbd', APP_URL = location.origin + location.pathname;
 let lastBuildChk = 0;
 function checkBuild(){
   if (!BUILD || BUILD.indexOf('<') === 0 || $('#updBar')) return; const n = Date.now(); if (n - lastBuildChk < 60000) return; lastBuildChk = n;
@@ -11150,9 +11156,9 @@ function tzLab(k){ const t = TZS.find(x => Math.abs(x[0] - k) < .01); return t ?
 function tzPickHTML(){ const op = ([k, t, d]) => { const on = Math.abs(k - TZ.k) < .01; return `<button type="button" class="mdpk${on ? ' on' : ''}" data-tzpk="${k}"><b>${t}${on ? '<span>いまの大きさ</span>' : ''}${k === TZ.def && k !== 1 && !on ? '<span>おすすめ</span>' : ''}</b><small>${d}</small></button>`; };
   return `<div class="mdpks">${TZS.map(op).join('')}</div>`; }
 function tzPick(){ if (!TZ.ipad) return;
-  openSheet(`<h3>文字の大きさ</h3>${tzPickHTML()}<p class="hint">押すと、すぐにその大きさになります。この iPad だけの設定です。</p><div class="actions one"><button type="button" class="act" data-close>閉じる</button></div>`); }
+  openSheet(`<h3>文字の大きさ</h3>${tzPickHTML()}<p class="hint">押すと、すぐにその大きさになります。${TZ.duo ? (TZ.out() ? 'たたんだ画面だけ' : '開いた画面だけ') : 'この iPad だけ'}の設定です。</p><div class="actions one"><button type="button" class="act" data-close>閉じる</button></div>`); }
 document.addEventListener('click', e => { const b = e.target.closest('#sheetbox [data-tzpk]'); if (!b) return; const k = +b.dataset.tzpk; if (Math.abs(k - TZ.k) < .01) return closeSheet();
-  TZ.k = k; try { k === TZ.def ? localStorage.removeItem('smr_tz') : localStorage.setItem('smr_tz', String(k)); } catch(e){}
+  TZ.k = k; try { k === TZ.def ? localStorage.removeItem(TZ.key ? TZ.key() : 'smr_tz') : localStorage.setItem(TZ.key ? TZ.key() : 'smr_tz', String(k)); } catch(e){}
   TZ.apply(); const bx = b.closest('.mdpks'); if (bx) bx.outerHTML = tzPickHTML(); toast('文字の大きさ：' + tzLab(k)); });
 async function doLogout(){
     busy(true); try { await call('logout'); } catch(e){}
@@ -13738,7 +13744,7 @@ function exvBuild(root, L, start){
     enSg.scale.set(SWe, SHe2, 1);
     stops.push({ x: TWm / 2, y: eyS, z: kt * H / (2 * TN) }); addSpec(TWm / 2, ye, TWm, THm, 0);
     let x = TWm + 1.5;
-    const FW = port ? 0.72 : 0.64, FH = port ? 0.46 : 0.62;
+    const FW = port ? 0.72 : 0.64, FH = port ? 0.46 + Math.max(0, Math.min(0.14, (W / H - 0.56) * 0.6)) : 0.62; /* 正方形に近い縦長（iPhone Duo の開いた画面 約 0.7）は、縦長の作品が小さくなりすぎたので高さの割合を上げる（12/10 開発 v31 本人「展示モードの表示サイズが小さすぎる」） */
     /* 1点ぶんの見せ方：画面に占める割合（シリーズの中は少し大きく＝間をつめて掛ける）・キャプションの置き方・見る高さ */
     /* 年の文字（.xyr、画面のまん中に置く）の数字の見た目のまん中が、画面のまん中から何 px ずれているか（字の形で、箱のまん中より上に見える） */
     const yrDy = () => { if (yrDy.k === W + 'x' + H) return yrDy.v; let v = 0;
@@ -14171,7 +14177,8 @@ function exvBuild(root, L, start){
     else if (k === '?') nav(() => kHelp(true));
     else if (k === 'Escape') nav(() => { if (zoomed) go(nearIdx()); else exvClose(false); });
     else poke(); };
-  const rs = () => { const w = stage.clientWidth || innerWidth, h = stage.clientHeight || innerHeight; if (w === W && h === H) return; layout(); }; addEventListener('resize', rs); addEventListener('keydown', key);
+  const rs = () => { if (dead) return; const w = stage.clientWidth || innerWidth, h = stage.clientHeight || innerHeight; if (w === W && h === H) return; layout(); }; addEventListener('resize', rs);
+  let rsO = null; try { rsO = new ResizeObserver(() => rs()); rsO.observe(stage); } catch(e){} try { visualViewport.addEventListener('resize', rs); } catch(e){} setTimeout(rs, 300); setTimeout(rs, 1000); /* 画面の大きさの変化を、箱の大きさで見張る（12/10 開発 v31：iPhone Duo で右に灰色の帯） */ addEventListener('keydown', key);
   const dk0 = ELF >= 1 && !RM && (+start || 0) > 0; if (dk0) LF = LFt = 0; /* 作品から開いたときも、写真が届くまで暗いまま（10/9） */ xwSay(1);
   ci = Math.max(0, Math.min(items.length, start || 0)); layout(); around(ci); setCnt(); autoNext(); awake();
   { const it0 = items[ci - 1], no0 = EXVSTNO; EXVSTNO = null; /* 作品ページから開いたとき：その作品が部屋の板にあれば、その板のアップから（10/24 本人） */
@@ -14190,7 +14197,7 @@ function exvBuild(root, L, start){
   /* 最初の使い方の説明は出さない（10/6 本人） */
   EXV.curNo = () => { const it = items[ci - 1]; return it ? it.d.no : null; }; EXV.busy = () => mv || yd || (ym && ym === tid) || P.size > 0;
   const close0 = EXV.close;
-  EXV.close = () => { tid++; dead = 1; items.forEach(it => { it.req = 0; }); PQ.clear(); clearTimeout(PQT); clearInterval(LDT); clearTimeout(EXV.syncT); /* 閉じたあとに届いた写真で、捨てた描画を動かさない */ clearTimeout(autoT); clearTimeout(settle); clearTimeout(wt); if (rq) cancelAnimationFrame(rq); removeEventListener('resize', rs); removeEventListener('keydown', key);
+  EXV.close = () => { tid++; dead = 1; items.forEach(it => { it.req = 0; }); PQ.clear(); clearTimeout(PQT); clearInterval(LDT); clearTimeout(EXV.syncT); /* 閉じたあとに届いた写真で、捨てた描画を動かさない */ clearTimeout(autoT); clearTimeout(settle); clearTimeout(wt); if (rq) cancelAnimationFrame(rq); removeEventListener('resize', rs); try { if (rsO) rsO.disconnect(); visualViewport.removeEventListener('resize', rs); } catch(e){} removeEventListener('keydown', key);
     sc.traverse(o => { if (o.geometry) o.geometry.dispose(); const ms = o.material ? [].concat(o.material) : []; ms.forEach(m => { if (m.map) m.map.dispose(); if (m.bumpMap) m.bumpMap.dispose(); m.dispose(); }); });
     items.forEach(it => it.tx.forEach(t => t.dispose())); r.dispose(); if (r.forceContextLoss) r.forceContextLoss(); close0(); };
   EXV.det = () => detIt ? [detIt.d.no, detIt.dt.on.value, detIt.dt.rect.value.toArray().map(v => +v.toFixed(3)), detIt.dt.tex.value ? [detIt.dt.tex.value.image.width, detIt.dt.tex.value.image.height] : null, [detIt.cv.width, detIt.cv.height]] : null; /* 試験用 */
