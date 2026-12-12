@@ -3140,7 +3140,7 @@ const today = () => { const d=new Date(); return d.getFullYear()+'年'+(d.getMon
 
 /* ---------- サーバー呼び出し ---------- */
 const NO_TOKEN = ['startLogin','login','appBuild'];
-const BUILD = 'b0b7aef607', APP_URL = location.origin + location.pathname;
+const BUILD = 'e69d163367', APP_URL = location.origin + location.pathname;
 let lastBuildChk = 0;
 function checkBuild(){
   if (!BUILD || BUILD.indexOf('<') === 0 || $('#updBar')) return; const n = Date.now(); if (n - lastBuildChk < 60000) return; lastBuildChk = n;
@@ -6553,7 +6553,7 @@ async function noteView(id, startP, qq, emb){ const d = docById(id); if (!d) ret
             catch(x){ busy(false); gasErr(x, '直せ'); } }; return; } }
       const tc = t.closest('.nvbody .nvtoc');
       if (tc) { const pn = parts[cur].n; if (!pn) return; const g = (docRes(docById(id) || d)['ページ'] || []).find(x => String(x.p) === String(pn)) || {};
-        tc.outerHTML = fixBox([g['種類'] || '', g['説明'] || ''], ['種類（例：手紙）', 'なにか（例：藤本直美宛の手紙）']); const box = el.querySelector('.nvfix'), [a1, a2] = box.querySelectorAll('.nvfi'); a2.focus();
+        tc.outerHTML = fixBox([g['種類'] || '', g['説明'] || ''], ['種類（例：手紙）', 'なにか（例：家族宛の手紙）']); const box = el.querySelector('.nvfix'), [a1, a2] = box.querySelectorAll('.nvfi'); a2.focus();
         box.querySelector('[data-nvf="no"]').onclick = () => draw();
         box.querySelector('[data-nvf="ok"]').onclick = async () => { const k1 = a1.value.trim(), k2 = a2.value.trim(); if (k1 === (g['種類'] || '') && k2 === (g['説明'] || '')) return draw();
           busy(true, '見出しを直しています…'); try { const r = await call('fixDocText', id, { kind: 'toc', p: pn, '種類': k1, '説明': k2 }); if (r && r.docs) setData(r); busy(false); toc[String(pn)] = [k1, k2].filter(Boolean).join('：'); draw(); toast('見出しを直しました'); }
