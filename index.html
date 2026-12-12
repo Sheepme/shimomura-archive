@@ -3140,7 +3140,7 @@ const today = () => { const d=new Date(); return d.getFullYear()+'年'+(d.getMon
 
 /* ---------- サーバー呼び出し ---------- */
 const NO_TOKEN = ['startLogin','login','appBuild'];
-const BUILD = 'b77211c104', APP_URL = location.origin + location.pathname;
+const BUILD = '8bc11c5a83', APP_URL = location.origin + location.pathname;
 let lastBuildChk = 0;
 function checkBuild(){
   if (!BUILD || BUILD.indexOf('<') === 0 || $('#updBar')) return; const n = Date.now(); if (n - lastBuildChk < 60000) return; lastBuildChk = n;
@@ -3192,7 +3192,7 @@ const FP = { paths: null, pathsP: null, need: new Set(), needP: null, ppNg: 0, d
 const GD = { tok: '', exp: 0, on: false, th: '', meta: {}, lib: null, tc: null, asking: false, q: 0, qq: [], lq: [], err: '', em: '', ang: 0, na: 0 };
 const GDAPI = 'https://www.googleapis.com/drive/v3/files/', GD_SCOPE = 'https://www.googleapis.com/auth/drive.readonly';
 const fpAdmin = () => !!(S.user && S.user.role === '管理' && !isEasy() && !isGuest());
-const fpGd = () => !!(S.user && ['編集','管理','かんたん編集'].includes(S.user.role) && !isGuest()); /* Google ドライブから直接（B）は編集の人も（10/6 本人）・かんたん編集の人も（11/9 開発 v28 本人「直美アカウントも」） */
+const fpGd = () => !!(S.user && ['編集','管理','かんたん編集'].includes(S.user.role) && !isGuest()); /* Google ドライブから直接（B）は編集の人も（10/6 本人）・かんたん編集の人も（11/9 開発 v28 本人「ナオミアカウントも」） */
 const fpA = () => { try { return !FP.aOff && fpAdmin() && !!AC.dir && !!AC.dirOk; } catch(e){ return false; } };
 const gdOk = () => GD.on && !!GD.tok && Date.now() < GD.exp - 60000 && fpGd() && !!S.gcid;
 const fpOn = () => fpA() || gdOk();
@@ -3541,7 +3541,7 @@ function seedFix(){ try { if (localStorage.getItem('smr_seedfix') === '1') retur
 function setData(d){ shTake(d); if (S.upd) S.upd.t = 0; try { if (d && d.docs && d.docs.length) docCacheSync(d.docs); } catch(e){}
   const allW = d.works || []; d = Object.assign({}, d, {works: allW.filter(w => !OTRE.test(w['作品番号'])), others: allW.filter(w => OTRE.test(w['作品番号']))});
   S.merged = Array.isArray(d.merged) ? d.merged : (S.merged || []);
-  Object.assign(S, {works:d.works, events:d.events, photos:d.photos, places:d.places, museums:d.museums||[], exhibits:d.exhibits||[], pubs:d.pubs||[], others:d.others||[], docs:d.docs||[], finds:d.finds||[], lits:d.lits||[], quiz:d.quiz||[], venues:d.venues||[], memos:d.memos||[], faces:d.faces||[], faceInfo:d.faceInfo||{}, sign:d.sign||'', memoChecker:d.memoChecker||'直美', marks:d.marks||[], pimg:d.pimg||S.pimg||[], hist:Array.isArray(d.hist) ? d.hist : (S.hist || null), autoc:Array.isArray(d.autoc) ? d.autoc : (S.autoc || []), groups:Array.isArray(d.groups) ? d.groups : (S.groups || []), layouts:Array.isArray(d.layouts) ? d.layouts : (S.layouts || []), slays:Array.isArray(d.slays) ? d.slays : (S.slays || []), user:d.user, ai:d.ai, aiNoLim:!!d.aiNoLim, publicView:d.publicView, gcid:d.gcid || ''}); if (S.token && !d.user) setToken(''); index(); try { pimgIndex(); } catch(e){} renderUser(); try { faceInit(); } catch(e){} try { fpInit(); } catch(e){}  try { seedFix(); } catch(e){} if (d.user) setTimeout(prefetchThumbs, 0); }
+  Object.assign(S, {works:d.works, events:d.events, photos:d.photos, places:d.places, museums:d.museums||[], exhibits:d.exhibits||[], pubs:d.pubs||[], others:d.others||[], docs:d.docs||[], finds:d.finds||[], lits:d.lits||[], quiz:d.quiz||[], venues:d.venues||[], memos:d.memos||[], faces:d.faces||[], faceInfo:d.faceInfo||{}, sign:d.sign||'', memoChecker:d.memoChecker||'ナオミ', marks:d.marks||[], pimg:d.pimg||S.pimg||[], hist:Array.isArray(d.hist) ? d.hist : (S.hist || null), autoc:Array.isArray(d.autoc) ? d.autoc : (S.autoc || []), groups:Array.isArray(d.groups) ? d.groups : (S.groups || []), layouts:Array.isArray(d.layouts) ? d.layouts : (S.layouts || []), slays:Array.isArray(d.slays) ? d.slays : (S.slays || []), user:d.user, ai:d.ai, aiNoLim:!!d.aiNoLim, publicView:d.publicView, gcid:d.gcid || ''}); if (S.token && !d.user) setToken(''); index(); try { pimgIndex(); } catch(e){} renderUser(); try { faceInit(); } catch(e){} try { fpInit(); } catch(e){}  try { seedFix(); } catch(e){} if (d.user) setTimeout(prefetchThumbs, 0); }
 const canRole = () => !!(S.user && ['編集','管理','かんたん編集'].includes(S.user.role)); /* かんたん編集＝直せる人（編集と同じ）。画面だけかんたん（10/9 開発 v16） */
 const isGuest = () => !!(S.user && (S.user.role === 'ゲスト' || S.gmode)); /* ゲスト（ゲストの人と、名前のメニューの「モード選択」でゲストモードにした人）：見るだけ。ホームは展示ビュー（閉じると作品アルバム）。届いたもの・確認メモ・使い方・更新記録・書類・インタビュー・Google 連携は出さない。AI に質問はできる（10/7 開発 v11 本人） */
 const duoRO = () => { const o = !!(window.DUO && DUO.out); if (!o) return false; try { return !EDM; } catch(e){ return true; } }; /* iPhone Duo の外側（たたんだ画面）は見るだけ（12/10 開発 v31） */
@@ -12056,14 +12056,14 @@ async function freshDone(f){ let lb = ''; try { lb = await call('appBuild'); } c
 
 
 /* ---------- 確認メモ（お母さんに確認してほしいこと：付箋） ---------- */
-const isChecker = () => !!(S.user && S.user.name === (S.memoChecker||'直美'));
+const isChecker = () => !!(S.user && S.user.name === (S.memoChecker||'ナオミ'));
 function memoCard(m){
   const nos = String(m['作品番号']||'').split(',').filter(Boolean).map(n => workOf(n) ? n : (mrgTo(n) || n)).filter((n, i, a) => a.indexOf(n) === i), done = !!m['確認済み'], ok = isChecker(); /* 旧番号はいまの番号で1つに */
   const ws = nos.map(no => { const w = workOf(no); return `<button type="button" class="mmw" data-mmw="${esc(no)}"><span class="mmth">${(photoBy[no]||[]).length ? thumbHTML(no, 200) : esc(nol(no))}</span><span class="t">${esc(nol(no))}　${esc(w ? (w['作品名']||'無題') : '（見つかりません）')}</span></button>`; }).join('');
   const rs = memoRel(m).map(relOf).filter(Boolean).map(r => `<button type="button" class="mmw" data-${r.k}="${esc(r.id)}"><span class="mmth mmic">${r.ic}</span><span class="t">${esc(r.label)}</span></button>`).join('');
   const re = String(m['返事'] || '').trim();
-  return `<div class="mmnote ${done?'done':''}"><p class="mmtxt">${escU(m['内容'])}</p>${re ? `<div class="mmre"><b>${esc(m['確認者'] || S.memoChecker || '直美')}さんの返事</b><p>${escU(re)}</p></div>` : ''}${ws || rs ? `<div class="mmws">${ws}${rs}</div>` : ''}
-    <div class="mmft"><label class="mmck ${ok?'':'dis'}" ${ok?'':`title="${esc(S.memoChecker||'直美')}さんだけが押せます"`}><input type="checkbox" data-mmck="${esc(m['メモID'])}" ${done?'checked':''} ${ok?'':'disabled'}><span class="bx">✓</span>確認しました</label>
+  return `<div class="mmnote ${done?'done':''}"><p class="mmtxt">${escU(m['内容'])}</p>${re ? `<div class="mmre"><b>${esc(m['確認者'] || S.memoChecker || 'ナオミ')}さんの返事</b><p>${escU(re)}</p></div>` : ''}${ws || rs ? `<div class="mmws">${ws}${rs}</div>` : ''}
+    <div class="mmft"><label class="mmck ${ok?'':'dis'}" ${ok?'':`title="${esc(S.memoChecker||'ナオミ')}さんだけが押せます"`}><input type="checkbox" data-mmck="${esc(m['メモID'])}" ${done?'checked':''} ${ok?'':'disabled'}><span class="bx">✓</span>確認しました</label>
     <span class="mmmeta">${done ? esc(m['確認者']||'') + ' ' + esc(String(m['確認日時']||'').slice(0,10)) + ' 確認' : esc(m['作成者']||'') + ' ' + esc(String(m['作成日時']||'').slice(0,10))}</span>
     <button type="button" class="mmedit" data-mmedit="${esc(m['メモID'])}">✎ 直す</button></div></div>`;
 }
@@ -12086,10 +12086,10 @@ document.addEventListener('input', e => { const el = e.target; if (!el.matches |
 /* 展覧会・画集・作品のページに、つながっているメモを出す */
 function memosFor(id){ if (!canEdit()) return ''; const L = (S.memos||[]).filter(m => !m['確認済み'] && (memoRel(m).includes(String(id)) || String(m['作品番号']||'').split(',').some(n => noSet(id).includes(n))));
   return L.length ? `<h3 class="sec">お母さんへの確認メモ（${L.length}件）</h3><div class="mmlist">${L.map(memoCard).join('')}</div>` : ''; }
-/* ホームの確認メモ（10/10 開発 v19）：ふだんは1行にたたむ。確認する人（直美さん）で、まだのメモがあれば開いておく */
+/* ホームの確認メモ（10/10 開発 v19）：ふだんは1行にたたむ。確認する人（ナオミさん）で、まだのメモがあれば開いておく */
 function memoFold(){ const open = (S.memos || []).filter(m => !m['確認済み']), me = S.user && S.user.name === (S.memoChecker || MEMO_CHECKER_N);
   return `<details class="hg-card hg-memo hgmf"${me && open.length ? ' open' : ''}><summary class="hgmfs"><span>お母さんへの確認メモ <small>${open.length ? open.length + '件' : 'なし'}</small></span></summary>${memoHTML()}</details>`; }
-const MEMO_CHECKER_N = '直美';
+const MEMO_CHECKER_N = 'ナオミ';
 function memoHTML(){
   if (!canEdit()) return '';
   const M = (S.memos||[]).slice().sort((a, b) => String(b['作成日時']).localeCompare(String(a['作成日時'])));
@@ -12104,7 +12104,7 @@ function sheetMemo(id){
   const rels = m ? memoRel(m) : (S.pcur && (S.pcur.t==='ex' || S.pcur.t==='pb') && !$('#page').classList.contains('hidden') ? [S.pcur.id] : []);
   const rrow = id => { const r = id ? relOf(id) : null; return `<div class="mmwrow"><input class="mmrin" autocomplete="off" value="${esc(r ? r.label : '')}" data-rid="${esc(r ? id : '')}" placeholder="展覧会名・本の名前などを入れる"><button type="button" data-mmrm="1" aria-label="外す">×</button></div>`; };
   const row = no => `<div class="mmwrow"><input class="mmwin" autocomplete="off" value="${esc(no ? wLabel(no) : '')}" placeholder="番号か作品名を入れる"><button type="button" data-mmrm="1" aria-label="外す">×</button></div>`;
-  openSheet(`<h3>${m ? 'お母さんへの確認メモを直す' : 'お母さんへの確認メモを書く'}</h3><p class="hint">${esc(S.memoChecker||'直美')}さんに確認してほしいことを書きます。ホームのいちばん上に付箋で出ます。</p>
+  openSheet(`<h3>${m ? 'お母さんへの確認メモを直す' : 'お母さんへの確認メモを書く'}</h3><p class="hint">${esc(S.memoChecker||'ナオミ')}さんに確認してほしいことを書きます。ホームのいちばん上に付箋で出ます。</p>
     ${F('確認してほしいこと', `<textarea id="mmText" placeholder="例：この屏風は京都市美術館にありますか？">${esc(m ? m['内容'] : '')}</textarea>`)}
     <div class="field"><label>関係する作品（いくつでも）</label><div id="mmWs">${(nos.length ? nos : ['']).map(row).join('')}</div>
       <button type="button" class="act" id="mmWAdd" style="width:100%">＋ 作品を追加</button></div>
@@ -12137,7 +12137,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('change', e => {
   const c = e.target.closest('[data-mmck]'); if (!c) return;
-  if (!isChecker()) { c.checked = !c.checked; return alert((S.memoChecker||'直美') + 'さんだけが押せます'); }
+  if (!isChecker()) { c.checked = !c.checked; return alert((S.memoChecker||'ナオミ') + 'さんだけが押せます'); }
   const m = (S.memos||[]).find(x => x['メモID']===c.dataset.mmck); if (!m) return;
   if (c.checked) { c.checked = false; return memoReply(m); } /* 返事を書いてから確認済みに（10/7 本人） */
   const on = c.checked, now = new Date(), pad = n => ('0'+n).slice(-2);
