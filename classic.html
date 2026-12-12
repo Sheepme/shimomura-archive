@@ -1516,7 +1516,7 @@ function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.remove('
 const OTRE = /^[YHZ]\d{3,}$/;
 function setData(d){ if (S.upd) S.upd.t = 0;
   const allW = d.works || []; d = Object.assign({}, d, {works: allW.filter(w => !OTRE.test(w['作品番号'])), others: allW.filter(w => OTRE.test(w['作品番号']))});
-  Object.assign(S, {works:d.works, events:d.events, photos:d.photos, places:d.places, exhibits:d.exhibits||[], pubs:d.pubs||[], others:d.others||[], docs:d.docs||[], quiz:d.quiz||[], venues:d.venues||[], memos:d.memos||[], memoChecker:d.memoChecker||'ナオミ', user:d.user, ai:d.ai, publicView:d.publicView}); if (S.token && !d.user) setToken(''); index(); renderUser();  if (d.user) setTimeout(prefetchThumbs, 0); }
+  Object.assign(S, {works:d.works, events:d.events, photos:d.photos, places:d.places, exhibits:d.exhibits||[], pubs:d.pubs||[], others:d.others||[], docs:d.docs||[], quiz:d.quiz||[], venues:d.venues||[], memos:d.memos||[], memoChecker:d.memoChecker||'直美', user:d.user, ai:d.ai, publicView:d.publicView}); if (S.token && !d.user) setToken(''); index(); renderUser();  if (d.user) setTimeout(prefetchThumbs, 0); }
 const canRole = () => !!(S.user && ['編集','管理'].includes(S.user.role));
 const canEdit = () => canRole();
 try { S.edit = localStorage.getItem('smr_edit') === '1'; } catch(e){ S.edit = false; }
@@ -4383,12 +4383,12 @@ async function refreshData(){
 
 
 /* ---------- 確認メモ（お母さんに確認してほしいこと：付箋） ---------- */
-const isChecker = () => !!(S.user && S.user.name === (S.memoChecker||'ナオミ'));
+const isChecker = () => !!(S.user && S.user.name === (S.memoChecker||'直美'));
 function memoCard(m){
   const nos = String(m['作品番号']||'').split(',').filter(Boolean), done = !!m['確認済み'], ok = isChecker();
   const ws = nos.map(no => { const w = workOf(no); return `<button type="button" class="mmw" data-mmw="${esc(no)}"><span class="mmth">${(photoBy[no]||[]).length ? thumbHTML(no, 200) : esc(nol(no))}</span><span class="t">${esc(nol(no))}　${esc(w ? (w['作品名']||'無題') : '（見つかりません）')}</span></button>`; }).join('');
   return `<div class="mmnote ${done?'done':''}"><p class="mmtxt">${escU(m['内容'])}</p>${ws ? `<div class="mmws">${ws}</div>` : ''}
-    <div class="mmft"><label class="mmck ${ok?'':'dis'}" ${ok?'':`title="${esc(S.memoChecker||'ナオミ')}さんだけが押せます"`}><input type="checkbox" data-mmck="${esc(m['メモID'])}" ${done?'checked':''} ${ok?'':'disabled'}><span class="bx">✓</span>確認しました</label>
+    <div class="mmft"><label class="mmck ${ok?'':'dis'}" ${ok?'':`title="${esc(S.memoChecker||'直美')}さんだけが押せます"`}><input type="checkbox" data-mmck="${esc(m['メモID'])}" ${done?'checked':''} ${ok?'':'disabled'}><span class="bx">✓</span>確認しました</label>
     <span class="mmmeta">${done ? esc(m['確認者']||'') + ' ' + esc(String(m['確認日時']||'').slice(0,10)) + ' 確認' : esc(m['作成者']||'') + ' ' + esc(String(m['作成日時']||'').slice(0,10))}</span>
     <button type="button" class="mmedit" data-mmedit="${esc(m['メモID'])}">✎ 直す</button></div></div>`;
 }
@@ -4404,7 +4404,7 @@ function sheetMemo(id){
   const m = id ? (S.memos||[]).find(x => x['メモID']===id) : null;
   const nos = m ? String(m['作品番号']||'').split(',').filter(Boolean) : (S.pcur && S.pcur.t==='w' ? [S.pcur.id] : []);
   const row = no => `<div class="mmwrow"><input class="mmwin" autocomplete="off" value="${esc(no ? wLabel(no) : '')}" placeholder="番号か作品名を入れる"><button type="button" data-mmrm="1" aria-label="外す">×</button></div>`;
-  openSheet(`<h3>${m ? 'お母さんへの確認メモを直す' : 'お母さんへの確認メモを書く'}</h3><p class="hint">${esc(S.memoChecker||'ナオミ')}さんに確認してほしいことを書きます。ホームのいちばん上に付箋で出ます。</p>
+  openSheet(`<h3>${m ? 'お母さんへの確認メモを直す' : 'お母さんへの確認メモを書く'}</h3><p class="hint">${esc(S.memoChecker||'直美')}さんに確認してほしいことを書きます。ホームのいちばん上に付箋で出ます。</p>
     ${F('確認してほしいこと', `<textarea id="mmText" placeholder="例：この屏風は京都市美術館にありますか？">${esc(m ? m['内容'] : '')}</textarea>`)}
     <div class="field"><label>関係する作品（いくつでも）</label><div id="mmWs">${(nos.length ? nos : ['']).map(row).join('')}</div>
       <button type="button" class="act" id="mmWAdd" style="width:100%">＋ 作品を追加</button></div>
@@ -4428,7 +4428,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('change', e => {
   const c = e.target.closest('[data-mmck]'); if (!c) return;
-  if (!isChecker()) { c.checked = !c.checked; return alert((S.memoChecker||'ナオミ') + 'さんだけが押せます'); }
+  if (!isChecker()) { c.checked = !c.checked; return alert((S.memoChecker||'直美') + 'さんだけが押せます'); }
   const m = (S.memos||[]).find(x => x['メモID']===c.dataset.mmck); if (!m) return;
   const on = c.checked, now = new Date(), pad = n => ('0'+n).slice(-2);
   Object.assign(m, { '確認済み': on ? '確認済み' : '', '確認日時': on ? now.getFullYear()+'/'+pad(now.getMonth()+1)+'/'+pad(now.getDate()) : '', '確認者': on ? S.user.name : '' });
