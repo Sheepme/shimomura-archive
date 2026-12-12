@@ -3068,7 +3068,7 @@ function openWork(no, keepScroll, restoreSc){
         ${ot ? '' : `<button class="act main" data-qzwork="${esc(no)}">🎤 クイズモード</button>`}
         <button class="act" data-act="flag">${w['要確認']?'要確認を外す':'要確認にする'}</button>
         <button class="act" data-linkw="${esc(no)}">＋ 展覧会・画集にひも付け</button>
-        <button class="act" data-mmadd="1">📝 お母さんへの確認メモを書く</button>
+        <button class="act" data-mmadd="1">📝 直美さんへの確認メモを書く</button>
         ${delBtn('w', no, 'この作品')}
       </div>` : ''}
       <p style="color:var(--faint);font-size:14px;margin-top:40px;letter-spacing:.04em">最終更新：${esc(w['最終更新日時'])}（${esc(w['最終更新者'])}）</p>
@@ -3299,7 +3299,7 @@ function worksGrid(nos){
   return '<div class="grid">' + nos.map(no => { const w = workOf(no) || {};
     return `<button class="tile" data-no="${esc(no)}"><div class="ph">${thumbHTML(no,400)}</div><div class="cap"><div class="no">${isOtNo(no) ? '' : 'No. '}${esc(no)}</div><div class="tt">${w['作品名']?esc(w['作品名']):'<span class="untitled">無題</span>'}</div><div class="yr">${esc(w['制作年']||'')}</div></div></button>`; }).join('') + '</div>';
 }
-/* URLを、お母さんにも分かる言葉に置き換える */
+/* URLを、直美さんにも分かる言葉に置き換える */
 function urlLabel(raw){
   let u = String(raw || '').replace(/&amp;/g, '&'), d = u; try { d = decodeURIComponent(u); } catch (e) { }
   const cut = (s, n) => s.length > n ? s.slice(0, n) + '…' : s;
@@ -4382,7 +4382,7 @@ async function refreshData(){
 })();
 
 
-/* ---------- 確認メモ（お母さんに確認してほしいこと：付箋） ---------- */
+/* ---------- 確認メモ（直美さんに確認してほしいこと：付箋） ---------- */
 const isChecker = () => !!(S.user && S.user.name === (S.memoChecker||'直美'));
 function memoCard(m){
   const nos = String(m['作品番号']||'').split(',').filter(Boolean), done = !!m['確認済み'], ok = isChecker();
@@ -4396,7 +4396,7 @@ function memoHTML(){
   if (!canEdit()) return '';
   const M = (S.memos||[]).slice().sort((a, b) => String(b['作成日時']).localeCompare(String(a['作成日時'])));
   const open = M.filter(m => !m['確認済み']), done = M.filter(m => m['確認済み']);
-  return `<div class="mmhd"><h2 class="hsec">お母さんへの確認メモ${open.length ? '（' + open.length + '件）' : ''}</h2><button type="button" class="mmadd" data-mmadd="1">＋ メモを書く</button></div>
+  return `<div class="mmhd"><h2 class="hsec">直美さんへの確認メモ${open.length ? '（' + open.length + '件）' : ''}</h2><button type="button" class="mmadd" data-mmadd="1">＋ メモを書く</button></div>
     ${open.length ? `<div class="mmlist">${open.map(memoCard).join('')}</div>` : `<p class="mmempty">確認してほしいことは、いまはありません</p>`}
     ${done.length ? `<details class="mmdone"><summary>確認済み（${done.length}件）</summary><div class="mmlist">${done.map(memoCard).join('')}</div></details>` : ''}`;
 }
@@ -4404,7 +4404,7 @@ function sheetMemo(id){
   const m = id ? (S.memos||[]).find(x => x['メモID']===id) : null;
   const nos = m ? String(m['作品番号']||'').split(',').filter(Boolean) : (S.pcur && S.pcur.t==='w' ? [S.pcur.id] : []);
   const row = no => `<div class="mmwrow"><input class="mmwin" autocomplete="off" value="${esc(no ? wLabel(no) : '')}" placeholder="番号か作品名を入れる"><button type="button" data-mmrm="1" aria-label="外す">×</button></div>`;
-  openSheet(`<h3>${m ? 'お母さんへの確認メモを直す' : 'お母さんへの確認メモを書く'}</h3><p class="hint">${esc(S.memoChecker||'直美')}さんに確認してほしいことを書きます。ホームのいちばん上に付箋で出ます。</p>
+  openSheet(`<h3>${m ? '直美さんへの確認メモを直す' : '直美さんへの確認メモを書く'}</h3><p class="hint">${esc(S.memoChecker||'直美')}さんに確認してほしいことを書きます。ホームのいちばん上に付箋で出ます。</p>
     ${F('確認してほしいこと', `<textarea id="mmText" placeholder="例：この屏風は京都市美術館にありますか？">${esc(m ? m['内容'] : '')}</textarea>`)}
     <div class="field"><label>関係する作品（いくつでも）</label><div id="mmWs">${(nos.length ? nos : ['']).map(row).join('')}</div>
       <button type="button" class="act" id="mmWAdd" style="width:100%">＋ 作品を追加</button></div>
@@ -4412,7 +4412,7 @@ function sheetMemo(id){
     <div class="btns">${m ? `<button type="button" class="danger" id="mmDel">削除</button>` : ''}<button type="button" data-close>やめる</button><button type="button" class="primary" id="ok">保存</button></div>`);
   $('#mmWAdd').onclick = () => { const t = document.createElement('div'); t.innerHTML = row(''); $('#mmWs').appendChild(t.firstElementChild); $('#mmWs').lastElementChild.querySelector('input').focus(); };
   $('#mmWs').addEventListener('click', e => { if (e.target.closest('[data-mmrm]')) { const r = e.target.closest('.mmwrow'); if ($('#mmWs').children.length > 1) r.remove(); else r.querySelector('input').value = ''; } });
-  if (m) $('#mmDel').onclick = () => { closeSheet(); setTimeout(() => sheetDelete('m', m['メモID'], 'このお母さんへの確認メモ'), 300); };
+  if (m) $('#mmDel').onclick = () => { closeSheet(); setTimeout(() => sheetDelete('m', m['メモID'], 'この直美さんへの確認メモ'), 300); };
   $('#ok').onclick = () => {
     const text = val('mmText'); if (!text.trim()) return alert('確認してほしいことを書いてください');
     const bad = [], list = [];

@@ -93,7 +93,7 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>/* iPad の文字の大きさ（11/9 開発 v29：お母さんの iPad mini）。iPad mini は「大きめ」から。名前のメニュー「文字の大きさ」で変えられる（smr_tz）。
+<script>/* iPad の文字の大きさ（11/9 開発 v29：直美さんの iPad mini）。iPad mini は「大きめ」から。名前のメニュー「文字の大きさ」で変えられる（smr_tz）。
    文字だけを大きくする（</head> の前の script で、CSS の font-size・line-height の写しを html.tzon の下に作る）。
    はじめは viewport で画面全体を拡大したが、iPadOS 26 で上の見出しがぼやけたのでやめた（本人 23:18「ふつうならボケない」） */
 (function(){ var T = window.TZ = { ipad: false, k: 1, def: 1, mini: false, apply: function(){} }; try {
@@ -3140,7 +3140,7 @@ const today = () => { const d=new Date(); return d.getFullYear()+'年'+(d.getMon
 
 /* ---------- サーバー呼び出し ---------- */
 const NO_TOKEN = ['startLogin','login','appBuild'];
-const BUILD = 'b77211c104', APP_URL = location.origin + location.pathname;
+const BUILD = '51dc836f83', APP_URL = location.origin + location.pathname;
 let lastBuildChk = 0;
 function checkBuild(){
   if (!BUILD || BUILD.indexOf('<') === 0 || $('#updBar')) return; const n = Date.now(); if (n - lastBuildChk < 60000) return; lastBuildChk = n;
@@ -3301,7 +3301,7 @@ async function fpAskDir(){ try { if (await acDirReady(true)) { FP.dh = {}; toast
 function fpWarm(){ if (!fpA()) return; fpPathsLoad().then(() => fpLookup((S.photos || []).map(p => p['ファイルID']).concat(S.faces || []))); }
 /* つないだアカウントのアドレス（自動でつなぎ直すときに、そのアカウントを選んでもらう login_hint。端末にだけ覚える） */
 function gdEmail(){ if (GD.em || !gdOk()) return; gdFetch('https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)').then(r => r.json()).then(j => { const m = j && j.user && j.user.emailAddress; if (m) { GD.em = m; gdSave(); } }).catch(() => {}); }
-/* かんたん編集の人（お母さん）：つながりが切れていたら、開いたとき（と、10分以上ほかのアプリにいて戻ったとき）に自動でつなぎ直す（11/9 開発 v28 本人）。
+/* かんたん編集の人（直美さん）：つながりが切れていたら、開いたとき（と、10分以上ほかのアプリにいて戻ったとき）に自動でつなぎ直す（11/9 開発 v28 本人）。
    Google のページを一瞬通って戻る（prompt=none：押すものは出ない）。だめなら12時間は自動でしない。続けて何回も行かない（10分あける） */
 function gdAutoOk(){ try { return !GD.na && isEasy() && fpGd() && GD.on && !!S.gcid && !(GD.tok && Date.now() < GD.exp - 5 * 60000) && navigator.onLine !== false && !(Date.now() - (GD.ang || 0) < 12 * 3600e3)
   && !(Date.now() - (+localStorage.getItem('smr_gdat') || 0) < 10 * 60000) && !location.search && !location.hash && !GD.going; } catch(e){ return false; } }
@@ -3546,7 +3546,7 @@ const canRole = () => !!(S.user && ['編集','管理','かんたん編集'].incl
 const isGuest = () => !!(S.user && (S.user.role === 'ゲスト' || S.gmode)); /* ゲスト（ゲストの人と、名前のメニューの「モード選択」でゲストモードにした人）：見るだけ。ホームは展示ビュー（閉じると作品アルバム）。届いたもの・確認メモ・使い方・更新記録・書類・インタビュー・Google 連携は出さない。AI に質問はできる（10/7 開発 v11 本人） */
 const duoRO = () => { const o = !!(window.DUO && DUO.out); if (!o) return false; try { return !EDM; } catch(e){ return true; } }; /* iPhone Duo の外側（たたんだ画面）は見るだけ（12/10 開発 v31） */
 const canEdit = () => canRole() && !isGuest() && S.vm !== 'view' && !duoRO();
-/* かんたん編集（権限「かんたん編集」の人と、モード選択で「かんたん編集モード」にした人）：お母さん向け。カード・確認メモ・作品を見る・探す・作品ページで直す（場所・名前・写真の追加・統合）・展示ビュー・AI・展覧会・画集・年表は残し、
+/* かんたん編集（権限「かんたん編集」の人と、モード選択で「かんたん編集モード」にした人）：直美さん向け。カード・確認メモ・作品を見る・探す・作品ページで直す（場所・名前・写真の追加・統合）・展示ビュー・AI・展覧会・画集・年表は残し、
    画像の編集（切り抜き・補正・回転・並べ替え・組み写真・ページの切り出し・図版の照合）、書類のハイライト、更新記録・更新履歴・届いたもの、あゆみ（出来事）の追加・直し・ひも付け、組・パーツ・セット・展示ビューの設定、まとめて編集、管理者の機能を隠す（10/9 開発 v16 本人） */
 const isEasy = () => !!(S.user && !isGuest() && S.vm !== 'view' && (S.user.role === 'かんたん編集' || S.vm === 'easy'));
 const isViewer = () => !!(S.user && !isGuest() && (S.user.role === '閲覧' || S.vm === 'view')); /* 閲覧（閲覧の人と、閲覧モードにした人）：編集できない以外は全部使える。ただし更新記録・届いたもの（作品ページの更新履歴も）は出さない（10/7 開発 v11 本人 12:32） */
@@ -3946,7 +3946,7 @@ function render0(){ setTimeout(() => { try { tedBar(); } catch(e){} }, 0);
     const ms = Object.keys(cnt).sort((a,b) => (a===SF.none) - (b===SF.none) || (S.filter==='自宅' ? a.localeCompare(b,'ja',{numeric:true}) : cnt[b]-cnt[a] || a.localeCompare(b,'ja'))); /* 自宅のエリアは A・B・C の順、「なし」は最後 */
     if (S.mus && !cnt[S.mus]) S.mus = '';
     const subRow = `<button class="chip ${!S.mus?'on':''}" data-mus="">${SF.all}</button>` + ms.map(m => `<button class="chip ${S.mus===m?'on':''}" data-mus="${esc(m)}">${esc(m)}<span class="cn">${cnt[m]}</span></button>`).join('');
-    CH.innerHTML = `<div class="chips crow">${mainRow}</div><div class="chips crow subchips">${subRow}</div>`; CH.classList.add('two'); /* 10/28 開発 v25 本人「母が迷子になる」：タブは入れ替えず、下にサブカテゴリの段を1つ足す（2段ごと上に止まる） */
+    CH.innerHTML = `<div class="chips crow">${mainRow}</div><div class="chips crow subchips">${subRow}</div>`; CH.classList.add('two'); /* 10/28 開発 v25 本人「直美が迷子になる」：タブは入れ替えず、下にサブカテゴリの段を1つ足す（2段ごと上に止まる） */
     const rw = CH.querySelectorAll('.crow'); rw[0].scrollLeft = ksl[0] || 0; rw[1].scrollLeft = kf === S.filter ? (ksl[1] || 0) : 0;
   } else { S.mus = ''; CH.innerHTML = mainRow; CH.classList.remove('two'); CH.scrollLeft = ksl[0] || 0; }
   CH.dataset.f = S.filter; $('#subchips').classList.add('hidden'); CH.classList.remove('hidden');
@@ -4050,7 +4050,7 @@ function qcHoldSet(run, undo){ qcFlush(); if (!QC) return; QC.hold = { i: QC.i -
 function qcFlush(){ const h = QC && QC.hold; if (!h) return null; clearTimeout(h.t); QC.hold = null; try { if (h.run) return h.run(); } catch(e){} return null; }
 const qcFlushWait = () => Promise.resolve(qcFlush()).catch(() => {}); /* 待たせている答えを送り、届くまで待つ（このあと台帳を読み直す・写真を送るとき） */
 /* 10/25 開発 v23：カードの答え（quizSave）は返事に台帳を返さないので、端末の控え（head.html の C）は古いまま。そのあとの軽い保存（表紙・調べの記録・書類の違いなど）の返事で
-   C の古い作品の行が画面にもどり、答えた場所が消えて見えていた（お母さん「入れたはずの場所が入ってない」）。送れたら、画面の作品と控えの両方に答えを入れる */
+   C の古い作品の行が画面にもどり、答えた場所が消えて見えていた（直美さん「入れたはずの場所が入ってない」）。送れたら、画面の作品と控えの両方に答えを入れる */
 function qcAnsFields(patch, loc){ const me = S.user && S.user.name || '', f = Object.assign({}, patch || {});
   if (loc && loc.kind) Object.assign(f, { '所在区分': loc.kind, '所在': loc.place || loc.kind, '場所確認日': today(), '場所確認者': me });
   if (loc && loc.confirm) Object.assign(f, { '場所確認日': today(), '場所確認者': me });
@@ -4061,17 +4061,17 @@ function qcBack(){ const h = QC && QC.hold; if (!h || QC.i !== h.i + 1) return; 
   stopMic(true); sayStop(); QC.i = h.i; QC.step = ''; QC.heard = ''; QC.pend = null; QC.pn = null; QC.draft = ''; QC.dr = ''; qcDraw(); toast('前の問題にもどりました（答えは取り消しました）'); }
 const qcBackBtn = () => QC && QC.hold && QC.i === QC.hold.i + 1 ? `<button type="button" class="qc-bk" data-qc="back1" aria-label="前の問題にもどる（答えを取り消す）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 12l5 5M4.5 12H15a5 5 0 0 1 0 10h-2"/></svg><span>もどる</span></button>` : '';
 document.addEventListener('visibilitychange', () => { if (document.hidden) qcFlush(); });
-/* 外出先など電波の弱いところでも開けるように、アプリの画面を端末に控える（sw.js。ネットを先に見て、届かないときだけ控え）。公開しているアプリの場所だけ（10/10 開発 v18 本人「母が外出先で『ページを開けません』になる」） */
+/* 外出先など電波の弱いところでも開けるように、アプリの画面を端末に控える（sw.js。ネットを先に見て、届かないときだけ控え）。公開しているアプリの場所だけ（10/10 開発 v18 本人「直美が外出先で『ページを開けません』になる」） */
 try { if ('serviceWorker' in navigator && /^\/shimomura-archive\/(index\.html)?$/.test(location.pathname)) addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); }); } catch(e){}
 function qcFoot(m, back){ return `<div class="qc-microw"><button type="button" class="qc-skip" data-qa="${back ? 'back' : 'skip'}">${back ? 'もどる' : 'とばす'}</button>${m || ''}</div>`; }
 function qcPrefetch(nos){ const seen = new Set(); nos.forEach(no => { const p = no && (photoBy[no] || [])[0], id = p && p['ファイルID'];
     if (!id || seen.has(id) || seen.size >= 10 || TH[QCW + '_' + id]) return; seen.add(id); const i = new Image(); i.dataset.tid = id; i.dataset.w = String(QCW); queueThumb(i); }); }
-/* お母さんに聞きたいこと：要確認メモに「母に確認」と書いた作品。答え（わからないも含む）があれば出さない */
+/* 直美さんに聞きたいこと：要確認メモに「直美に確認」と書いた作品。答え（わからないも含む）があれば出さない */
 const ASKIC = '<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M9 10h6"/>';
 const qcAskMemo = w => String(w && w['要確認メモ'] || '').trim();
-const qcAskOpen = w => !!w && w['要確認'] && /母に確認|お母さんに/.test(qcAskMemo(w)) && !QZI[w['作品番号'] + '|要確認'];
+const qcAskOpen = w => !!w && w['要確認'] && /母に確認|お母さんに|直美に確認|直美さんに/.test(qcAskMemo(w)) && !QZI[w['作品番号'] + '|要確認'];
 function qcAsks(max){ try { quizIndex(); } catch(e){} return (S.works || []).filter(qcAskOpen).slice(0, max).map(w => ({ no: w['作品番号'], k: 'ask' })); }
-const qcAskLeft = () => { try { quizIndex(); } catch(e){} const all = (S.works || []).filter(w => w['要確認'] && /母に確認|お母さんに/.test(qcAskMemo(w))).length; return { all, left: (S.works || []).filter(qcAskOpen).length }; };
+const qcAskLeft = () => { try { quizIndex(); } catch(e){} const all = (S.works || []).filter(w => w['要確認'] && /母に確認|お母さんに|直美に確認|直美さんに/.test(qcAskMemo(w))).length; return { all, left: (S.works || []).filter(qcAskOpen).length }; };
 /* 作品ページの「クイズで埋める」：その作品の足りないところだけをカードで聞く（場所・作品名・写真・書類の違い・調べの記録） */
 function qcWorkCards(no){ const w = workOf(no); if (!w) return []; const L = [];
   if (!hasLoc(w)) L.push({ no, k: 'loc' }); else if (needLoc(w)) L.push({ no, k: 'conf' });
@@ -4081,7 +4081,7 @@ function qcWorkCards(no){ const w = workOf(no); if (!w) return []; const L = [];
   (S.docs || []).forEach(d => { if (d['状態'] !== '登録済み') return; if ((docRes(d)['食い違い'] || []).some((x, i) => !x.r && x.t === 'w' && String(x.id) === String(no) && !QDD.has(d['書類ID'] + '|' + i) && !(x.f === '所在' && musSame(x.cur, x.doc)))) L.push({ no, k: 'diff', did: d['書類ID'], g: 1 }); });
   (S.finds || []).forEach(f => { if (!fdOpen(f) || fdPrint(f)) return; const cs = fdCands(f), j = cs.findIndex(c => c.no === no); if (j >= 0) L.push({ no, k: 'find', id: f['候補ID'], cands: cs, j }); });
   return L; }
-const QCWK = { loc: '場所', conf: '場所の確認', name: '作品名', photo: '写真', diff: '書類との違い', find: '調べの記録', ask: 'お母さんに聞きたいこと' };
+const QCWK = { loc: '場所', conf: '場所の確認', name: '作品名', photo: '写真', diff: '書類との違い', find: '調べの記録', ask: '直美さんに聞きたいこと' };
 function workQuizHTML(no){ const L = qcWorkCards(no), K = [...new Set(L.map(c => QCWK[c.k]))];
   return `<h3 class="sec">クイズで埋める</h3><div class="wquiz">${L.length ? `<p>この作品で足りないところを、カードで1つずつ聞きます（${L.length}問：${esc(K.join('・'))}）</p><button type="button" class="act main" data-wquiz="${esc(no)}">クイズを始める（${L.length}問）</button>` : '<p>この作品で聞くことはありません。場所・作品名・写真がそろっています</p>'}</div>`; }
 const qcTestNote = () => '<p class="qc-test">' + (isViewer() ? '閲覧モード：ためしに答えられます（答えは保存しません）' : '練習モード：答えは保存しません') + '</p>';
@@ -5027,7 +5027,7 @@ function qcLitBAct(a, c){ const l = ltById(c.id); if (!l) return;
   toast((it.st === '新規' ? '新しく入れます' : it.st === '入れない' ? '入れません' : '同じものとしてつなぎます') + '（まちがえたら、上の「もどる」）');
   qcDraw();
 }
-/* 台帳に入れたあと：カードを閉じたら、台帳を読み直す（新しい展覧会・本と、お母さんのカードを出すため） */
+/* 台帳に入れたあと：カードを閉じたら、台帳を読み直す（新しい展覧会・本と、直美さんのカードを出すため） */
 function ltbSync(){ if (!LTDIRTY) return; LTDIRTY = false; refreshData().catch(() => {}); }
 /* 調べの記録のカード：台帳に同じ名前の作品があるのに候補に出ないとき（別の館・別の大きさ）、その作品を見せて理由を伝える。登録済みの作品から選ぶこともできる（10/5 本人） */
 function fdSameTitle(f, skip){ const T = fdTitles(f['作品名']), out = [];
@@ -5054,7 +5054,7 @@ const QCTAG = '<path d="M3.5 12.5V5.5a2 2 0 0 1 2-2h7l8 8-9 9-8-8z"/><circle cx=
 function qcTask(k, lab){ const L = ['#1CB0F6', IC.loc, '場所がわからない', 'いまある場所をおしえてください'];
   const [c, ic, t, sm] = { loc: L, mus: L, hear: L, conf: ['#1CB0F6', IC.loc, '場所の確認', '台帳の場所でいいか、確かめます'], name: ['#CE82FF', QCTAG, '作品名がない', '作品の名前をおしえてください'],
     photo: ['#FF4B4B', IC.photo, '写真がない', '見つけたら写真を撮ってください'], diff: ['#2B70C9', IC.doc, (lab || '') + 'の食い違い', '書類と台帳で、ちがうことが書いてあります'],
-    ask: ['#E05A9E', ASKIC, 'お母さんに聞きたいこと', '家族にしか分からないことです'],
+    ask: ['#E05A9E', ASKIC, '直美さんに聞きたいこと', '家族にしか分からないことです'],
     lit: ['#58A700', LTIC, lab === '展覧会' ? '展覧会のこと' : '本・図録のこと', lab === '展覧会' ? '覚えていることを教えてください' : '家にあるか教えてください'],
     litb: ['#58A700', LTIC, lab === '展覧会' ? '調べで見つかった展覧会' : '調べで見つかった本・図録', '台帳に入れるか、1件ずつ決めます（管理者）'],
     pbph: ['#FF4B4B', IC.photo, '家にある本の写真', '表紙と中のページを撮ってください'],
@@ -5290,7 +5290,7 @@ function qcDraw(){
   const q = { loc: 'この作品、いまどこにある？', conf: `この作品、いまも「${loc}」にある？`, name: 'この作品の名前、わかる？', photo: 'この作品、写真を撮れる？',
     mus: 'どこの美術館・学校？', hear: 'どこにある？', area: '自宅のどこ？', ask: 'これ、分かりますか？', note: qcIsDisc() ? '廃棄した理由は？' : '理由や補足はある？' }[k];
   const hint = { loc: loc ? `台帳では「${loc}」になっています` : '台帳では、場所がわかっていません', conf: 'あれば、確かめた日を記録します', name: '漢字で入れてください。マイクを押すと声でも入れられます',
-    photo: '見つけたら、その場で撮ってください', mus: '館を押してください。なければ名前を入れて「追加」', hear: QC.heard ? `聞き取った言葉：「${QC.heard}」。下の欄で直してから、種類を押してください` : '種類を押してください（くわしい場所は、下の欄に入れてから押す）', area: 'エリアを押してください。新しいエリアは下で追加できます', ask: qcAskMemo(w).replace(/(母|お母さん)に(確認|聞く)/g, '教えてください'), note: qcIsDisc() ? '理由は、作品のメモに残ります' : `答え「${QC.pn ? QC.pn.ans : ''}」。書いたことはメモに残ります` }[k];
+    photo: '見つけたら、その場で撮ってください', mus: '館を押してください。なければ名前を入れて「追加」', hear: QC.heard ? `聞き取った言葉：「${QC.heard}」。下の欄で直してから、種類を押してください` : '種類を押してください（くわしい場所は、下の欄に入れてから押す）', area: 'エリアを押してください。新しいエリアは下で追加できます', ask: qcAskMemo(w).replace(/(直美さん|直美|お母さん|母)に(確認|聞く)/g, '教えてください'), note: qcIsDisc() ? '理由は、作品のメモに残ります' : `答え「${QC.pn ? QC.pn.ans : ''}」。書いたことはメモに残ります` }[k];
   QC.q = q; /* 読み上げは、少しやわらかい言い方にする */
   QC.sp = { loc: 'この作品、いまどこにあるか、わからはる？', conf: `この作品、いまも「${loc}」にあるやろか？`, name: 'この作品の名前、わからはる？', photo: 'この作品、見つかったら写真撮ってもろてもよろしい？',
     mus: 'どこの美術館か学校か、教えてくれはる？', hear: 'どこにあるか、教えてくれはる？', area: '家のどのへんにあるか、教えてくれはる？', ask: 'これ、分からはったら教えてくれはる？', note: qcIsDisc() ? '廃棄しはった理由、教えてくれはる？' : 'なんか理由とか補足とか、あらはる？' }[k] || q; /* 読み上げは京都弁（声の調子も GAS の tts で京都弁に） */
@@ -5346,9 +5346,9 @@ function qcAct(a, btn){ const c = QC && QC.L[QC.i]; if (!c) return; const no = c
   const L = (kind, place, v) => ask({ item: '場所', value: v || place, answer: 'はい' }, null, { kind, place }, kind === '個人蔵' ? '個人の方' : kind === '委託中' ? '思文閣（委託）' : place);
   if (a === 'home') { QC.subBack = QC.step || ''; QC.pend = { kind: '自宅', det: '' }; QC.step = 'area'; return qcDraw(); }
   if (a === 'askok' || a === 'askunk') { const v = a === 'askunk' ? '' : (($('#qcAsk') || {}).value || '').trim(); if (a === 'askok' && !v) return toast('分かることを入れてください（分からなければ「わからない」）');
-    /* 経緯も残す：いつ・だれが・何を聞かれて・何と答えたか（「わからない」も残す）。問いは要確認メモ（「母に確認」は外す） */
-    const me = S.user && S.user.name || '', old = String(w['補足'] || '').trim(), qq = qcAskMemo(w).replace(/[。、]?\s*(母|お母さん)に(確認|聞く)[。]?/g, '。').replace(/。+/g, '。').replace(/^。|。$/g, '');
-    const note = '【お母さんに聞いた ' + today() + (me ? '・' + me + 'が答えた' : '') + '】問い「' + qq + '」→ 答え「' + (v || 'わからない') + '」';
+    /* 経緯も残す：いつ・だれが・何を聞かれて・何と答えたか（「わからない」も残す）。問いは要確認メモ（「直美に確認」は外す） */
+    const me = S.user && S.user.name || '', old = String(w['補足'] || '').trim(), qq = qcAskMemo(w).replace(/[。、]?\s*(直美さん|直美|お母さん|母)に(確認|聞く)[。]?/g, '。').replace(/。+/g, '。').replace(/^。|。$/g, '');
+    const note = '【直美さんに聞いた ' + today() + (me ? '・' + me + 'が答えた' : '') + '】問い「' + qq + '」→ 答え「' + (v || 'わからない') + '」';
     return qcSave(no, { item: '要確認', value: v, answer: v ? 'はい' : '不明' }, { '補足': old ? old + ' / ' + note : note }); }
   if (a === 'ar' || a === 'ar0' || a === 'aradd') { let ar = a === 'ar' ? (btn && btn.dataset.a || '') : '';
     if (a === 'aradd') { ar = areaNorm(($('#qcAr') || {}).value); if (!ar) return toast('新しいエリアの名前を入れてください'); }
@@ -5561,7 +5561,7 @@ function qcFinish(){
     hydrate(el); el.scrollTop = 0; return; }
   if ((QC.mode === 'diff' || QC.mode === 'find' || QC.mode === 'ask' || QC.mode === 'lit' || QC.mode === 'litb') && !QC.test) { const D = QC.mode === 'find' ? qcFindLeft() : QC.mode === 'ask' ? qcAskLeft() : QC.mode === 'lit' ? ltLeft() : QC.mode === 'litb' ? ltbLeft() : qcDiffLeft(), dn = D.all - D.left;
     el.innerHTML = `<div class="qc-w qc-end">${qcBackBtn()}<div class="qc-star">${QCSVG.star}</div>
-    <h1 class="qc-q">${QC.mode === 'find' ? '調べの記録' : QC.mode === 'ask' ? 'お母さんに聞きたいこと' : QC.mode === 'lit' ? '展覧会・本のこと' : QC.mode === 'litb' ? '調べで見つかった展覧会・本' : '書類の違い'}${QC.L.length}件、${QC.n >= QC.L.length ? 'クリア！' : 'おつかれさま！'}</h1>
+    <h1 class="qc-q">${QC.mode === 'find' ? '調べの記録' : QC.mode === 'ask' ? '直美さんに聞きたいこと' : QC.mode === 'lit' ? '展覧会・本のこと' : QC.mode === 'litb' ? '調べで見つかった展覧会・本' : '書類の違い'}${QC.L.length}件、${QC.n >= QC.L.length ? 'クリア！' : 'おつかれさま！'}</h1>
     <div class="qc-stats"><div class="y"><span>決めた</span><b>${QC.n}件</b></div><div class="g"><span>あとで</span><b>${QC.L.length - QC.n}件</b></div><div class="b"><span>のこり</span><b>${D.left}件</b></div></div>
     <div class="hg-bar"><i style="width:${Math.round(dn / Math.max(D.all, 1) * 1000) / 10}%"></i></div><p class="hg-note">${dn} / ${D.all}件 決まった</p>
     <div class="qc-btm">${D.left ? `<button type="button" class="hg-go" data-qc="again">つづけて${Math.min(10, D.left)}件</button>` : ''}<button type="button" class="hg-btn2" data-qc="end">ホームにもどる</button></div></div>`;
@@ -5610,7 +5610,7 @@ function renderHome(){
     <section class="hg-sec hglook"><h2 class="hg-h2">見る</h2><div class="hglk">${[['album', '作品', ico('works')], ['ex', '展覧会', ico('ex')], ['pb', '画集・資料', ico('pb')], ['chrono', '年表', ico('chrono')], ['exv', '展示ビュー', typeof EXVIC !== 'undefined' ? EXVIC : ''], ...(typeof canDocs === 'function' && canDocs() ? [['doc', '書類', ico('doc')]] : [])].map(([v, t, ic]) => `<button type="button" data-hglook="${v}"><span class="hglki">${ic}</span><span>${t}</span></button>`).join('')}</div></section>
     ${canEdit() ? memoFold() : ''}
     ${ed ? `<section class="hg-sec"><h2 class="hg-h2">やること</h2>
-      ${row('data-bsgo="noloc"', '#1CB0F6', IC.loc, '場所がわからない', nLc)}${row('data-bsgo="noname"', '#CE82FF', NAMEIC, '作品名がない', nNm)}${row('data-bsgo="nophoto"', '#FF4B4B', IC.photo, '写真がない', nPh)}${row('data-hgdiff="1"', '#2B70C9', IC.doc, '書類と台帳の違い', nDf)}${(S.finds || []).length ? row('data-hgfind="1"', '#FF9600', FDIC, '調べで見つかった記録', qcFindLeft().left) : ''}${(n => n ? row('data-hgask="1"', '#E05A9E', ASKIC, 'お母さんに聞きたいこと', n) : '')(qcAskLeft().left)}${(S.finds || []).length && S.user && S.user.role === '管理' && !isEasy() ? (n => n ? row('data-hgfindb="1"', '#FF9600', FDIC, '調べの記録：まとめて確認（管理者）', n) : '')((S.finds || []).filter(f => fdOpen(f) && fdReg(f)).length) : ''}${S.user && S.user.role === '管理' && !isEasy() ? (s => s.n.todo + s.n.review ? row('data-hgac="1"', '#1CB0F6', IC.photo, AC.run ? '写真の自動補正（実行中 ' + Math.min(AC.n + 1, AC.N) + '/' + AC.N + '）' : '写真の自動補正（管理者）', s.n.todo + s.n.review) : '')(acState()) : ''}${S.user && S.user.role === '管理' && !isEasy() ? (s => s.n.todo + s.n.unsure ? row('data-hgsz="1"', '#FF9600', IC.photo, SZ.run ? 'サイズの額込み判定（実行中 ' + SZ.n + '/' + SZ.N + '）' : 'サイズの額込み判定（管理者）', s.n.todo + s.n.unsure) : '')(szState()) : ''}${(n => n ? row('data-hglit="1"', '#58A700', LTIC, '展覧会・本のこと', n) : '')(ltLeft().left)}${(n => n ? row('data-hgpbph="1"', '#FF4B4B', IC.photo, '家にある本の写真', n) : '')(pbPhLeft())}${S.user && S.user.role === '管理' && !isEasy() ? (n => n ? row('data-hglitb="1"', '#58A700', LTIC, '展覧会・本：1件ずつ確かめる（管理者）', n) : '')(ltbLeft().left) : ''}
+      ${row('data-bsgo="noloc"', '#1CB0F6', IC.loc, '場所がわからない', nLc)}${row('data-bsgo="noname"', '#CE82FF', NAMEIC, '作品名がない', nNm)}${row('data-bsgo="nophoto"', '#FF4B4B', IC.photo, '写真がない', nPh)}${row('data-hgdiff="1"', '#2B70C9', IC.doc, '書類と台帳の違い', nDf)}${(S.finds || []).length ? row('data-hgfind="1"', '#FF9600', FDIC, '調べで見つかった記録', qcFindLeft().left) : ''}${(n => n ? row('data-hgask="1"', '#E05A9E', ASKIC, '直美さんに聞きたいこと', n) : '')(qcAskLeft().left)}${(S.finds || []).length && S.user && S.user.role === '管理' && !isEasy() ? (n => n ? row('data-hgfindb="1"', '#FF9600', FDIC, '調べの記録：まとめて確認（管理者）', n) : '')((S.finds || []).filter(f => fdOpen(f) && fdReg(f)).length) : ''}${S.user && S.user.role === '管理' && !isEasy() ? (s => s.n.todo + s.n.review ? row('data-hgac="1"', '#1CB0F6', IC.photo, AC.run ? '写真の自動補正（実行中 ' + Math.min(AC.n + 1, AC.N) + '/' + AC.N + '）' : '写真の自動補正（管理者）', s.n.todo + s.n.review) : '')(acState()) : ''}${S.user && S.user.role === '管理' && !isEasy() ? (s => s.n.todo + s.n.unsure ? row('data-hgsz="1"', '#FF9600', IC.photo, SZ.run ? 'サイズの額込み判定（実行中 ' + SZ.n + '/' + SZ.N + '）' : 'サイズの額込み判定（管理者）', s.n.todo + s.n.unsure) : '')(szState()) : ''}${(n => n ? row('data-hglit="1"', '#58A700', LTIC, '展覧会・本のこと', n) : '')(ltLeft().left)}${(n => n ? row('data-hgpbph="1"', '#FF4B4B', IC.photo, '家にある本の写真', n) : '')(pbPhLeft())}${S.user && S.user.role === '管理' && !isEasy() ? (n => n ? row('data-hglitb="1"', '#58A700', LTIC, '展覧会・本：1件ずつ確かめる（管理者）', n) : '')(ltbLeft().left) : ''}
       <details class="hg-more"><summary>そのほかの作業</summary><div class="todos">${todo.map(card).join('')}</div></details></section>` : ''}
     <section class="hg-sec"><h2 class="hg-h2">作品図鑑</h2>
       <div class="hg-numrow"><span class="hg-num">${nDone}</span><span class="hg-of">/ ${N}点 そろった</span></div>
@@ -7020,7 +7020,7 @@ let QZI = {};
 /* カードで答えて、まだ Google の台帳に入ったと分かっていない答え（10/9 開発 v15 本人「一度不明にしたものを何度も聞かれる」）。
    カードを閉じると、最後の答えを送るのと同時に台帳を読み直していたため、読み直した台帳にまだその答えがなく、「わからない」と答えた作品を次の10作品ですぐまた聞いていた。
    台帳に入ったと分かるまで（30分まで）は、手元の答えを台帳の答えに足しておく */
-/* 10/10 開発 v18（本人「母にまだ何回も聞いてくると言われた」）：手元の答え QZP を端末（localStorage）にも残す（7日まで）。
+/* 10/10 開発 v18（本人「直美にまだ何回も聞いてくると言われた」）：手元の答え QZP を端末（localStorage）にも残す（7日まで）。
    iPhone のホーム画面アプリは開き直すと前の控えのデータから始まり、最後の答えが入っていないことがある。そのあいだに10作品を始めると同じことを聞いていた。
    送れなかった答え（通信の失敗・送る前にアプリを閉じた）は、新しい台帳を読んだあと（答えから90秒以上たって、台帳にまだない）に3回まで送り直す */
 const QZP_KEY = 'smr_qzp', QZP_MS = 7 * 864e5;
@@ -8317,7 +8317,7 @@ function worksGrid(nos){
   return '<div class="grid">' + nos.map(no => { const w = workOf(no) || {};
     return `<button class="tile" data-no="${esc(no)}"><div class="ph">${thumbHTML(no,400)}</div><div class="cap"><div class="no">${isOtNo(no) ? '' : 'No. '}${esc(no)}</div><div class="tt">${w['作品名']?esc(w['作品名']):'<span class="untitled">無題</span>'}</div><div class="yr">${esc(w['制作年']||'')}</div></div></button>`; }).join('') + '</div>';
 }
-/* URLを、お母さんにも分かる言葉に置き換える */
+/* URLを、直美さんにも分かる言葉に置き換える */
 function urlLabel(raw){
   let u = String(raw || '').replace(/&amp;/g, '&'), d = u; try { d = decodeURIComponent(u); } catch (e) { }
   const cut = (s, n) => s.length > n ? s.slice(0, n) + '…' : s;
@@ -8449,7 +8449,7 @@ function openEx(id, keepScroll, restoreSc){
     ${canEdit() ? `<div class="edonly"><h3 class="sec">展覧会の情報</h3>${recInfo('ex', id, x)}</div>` : ''}
     ${(venueBy[id] || []).length ? venueSec(id) : `<div class="edonly">${venueSec(id)}</div>`}${lyExHTML(id)}
     <h3 class="sec">出品作品 ${grpCnt(nos)}点</h3>${exvSetBtn('ex', id)}${linkedGrid('ex', id)}${docLinks('展覧会ID', id)}${memosFor(id)}
-    ${canEdit() && !isEasy() ? `<div class="edonly"><h3 class="sec">記録を更新する</h3><div class="actions bottomacts one"><button class="act main" data-link="ex|${esc(id)}">＋ 出品作品をひも付け</button><button class="act vadd" data-venue="${esc(id)}|">＋ 巡回先（会場）を追加</button><button class="act" data-mmadd="1">📝 お母さんへの確認メモを書く</button>${delBtn('ex', id, 'この展覧会')}</div></div>` : ''}${histBlock(id, x['登録日時'], x['登録者'])}</div>`;
+    ${canEdit() && !isEasy() ? `<div class="edonly"><h3 class="sec">記録を更新する</h3><div class="actions bottomacts one"><button class="act main" data-link="ex|${esc(id)}">＋ 出品作品をひも付け</button><button class="act vadd" data-venue="${esc(id)}|">＋ 巡回先（会場）を追加</button><button class="act" data-mmadd="1">📝 直美さんへの確認メモを書く</button>${delBtn('ex', id, 'この展覧会')}</div></div>` : ''}${histBlock(id, x['登録日時'], x['登録者'])}</div>`;
   showPage({t:'ex', id}, html, keepScroll, restoreSc);
 }
 /* 画集・資料のページの上（10/10 開発 v19 本人）：表紙と「ページを見る（N枚）」と目次。ページは写真の画面（つまみは下）でめくる。
@@ -8476,7 +8476,7 @@ function openPb(id, keepScroll, restoreSc){
     ${(V => V ? `<dl class="info vonly pbinfo">${V}</dl>` : '')([dd2('掲載内容', esc(x['掲載内容'])), dd2('家にある冊数', x['家にある冊数'] ? esc(x['家にある冊数']) + '冊' : ''), ex ? dd2('関連する展覧会', `<button class="golink" data-ex="${esc(ex['展覧会ID'])}">${PRM(ex['名称'])}${esc(ex['名称'])} ›</button>`) : '', dd2('メモ', escU(x['メモ'])), srcDD(x)].join(''))}
     ${canEdit() ? `<div class="edonly"><h3 class="sec">資料の情報</h3>${recInfo('pb', id, x)}</div>` : ''}
     <h3 class="sec">掲載作品 ${grpCnt(nos)}点</h3>${exvSetBtn('pb', id)}${linkedGrid('pb', id)}${docLinks('資料ID', id)}${memosFor(id)}
-    ${canEdit() && !isEasy() ? `<div class="edonly"><h3 class="sec">記録を更新する</h3><div class="actions bottomacts one">${(n => n ? `<button class="act main" data-pbplate="${esc(id)}">📖 図版の照合（あと${n}点）</button>` : '')(plGroups(id).length + plChecks(id).length)}<button class="act main" data-link="pb|${esc(id)}">＋ 掲載作品をひも付け</button><button class="act" data-cover="${esc(id)}">${cover ? '表紙の写真を差し替える' : '表紙の写真を登録（カメラ・写真）'}</button><button class="act" data-pbpages="${esc(id)}">＋ 中のページの写真を撮る</button><button class="act" data-pbpdf="${esc(id)}">＋ スキャンした PDF からページを入れる</button><button class="act" data-mmadd="1">📝 お母さんへの確認メモを書く</button>${delBtn('pb', id, 'この資料')}</div></div>` : ''}${histBlock(id, x['登録日時'], x['登録者'])}${PC ? '</div>' : ''}</div>`;
+    ${canEdit() && !isEasy() ? `<div class="edonly"><h3 class="sec">記録を更新する</h3><div class="actions bottomacts one">${(n => n ? `<button class="act main" data-pbplate="${esc(id)}">📖 図版の照合（あと${n}点）</button>` : '')(plGroups(id).length + plChecks(id).length)}<button class="act main" data-link="pb|${esc(id)}">＋ 掲載作品をひも付け</button><button class="act" data-cover="${esc(id)}">${cover ? '表紙の写真を差し替える' : '表紙の写真を登録（カメラ・写真）'}</button><button class="act" data-pbpages="${esc(id)}">＋ 中のページの写真を撮る</button><button class="act" data-pbpdf="${esc(id)}">＋ スキャンした PDF からページを入れる</button><button class="act" data-mmadd="1">📝 直美さんへの確認メモを書く</button>${delBtn('pb', id, 'この資料')}</div></div>` : ''}${histBlock(id, x['登録日時'], x['登録者'])}${PC ? '</div>' : ''}</div>`;
   showPage({t:'pb', id}, html, keepScroll, restoreSc); pbNudge();
   const m = PC && document.querySelector('#page .pbmedia'); if (m) { imgMount(m, T0.map(p => thImg(p['ファイルID'], 800) + wm(p)), x['タイトル'] || '', { open: i => { if (V.prevCur === undefined) V.prevCur = S.cur; S.cur = id; openViewerL(pbTop(id), i, 'pbtop'); } }); hydrate(m); colStick(m); }
 }
@@ -10944,7 +10944,7 @@ const AU_ROLES = [['ゲスト', '展示ビューと作品を見るだけ（AI �
 let AU = { role: '閲覧', users: null };
 const auN = v => String(v || '').normalize('NFKC').toLowerCase().replace(/\s+/g, '').replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
 const auListHTML = () => !AU.users ? '<small class="hint">読み込んでいます…</small>' : AU.users.err ? '<small class="hint">' + esc(AU.users.err) + '</small>' : AU.users.length ? AU.users.map(u => `<button type="button" class="auu${AU.sel === u.name ? ' on' : ''}" data-aurl="${esc(u.name)}"><b>${esc(u.name)}</b><small>${esc(u.role)}</small></button>`).join('') + auRoleHTML() : '<small class="hint">まだいません</small>';
-/* 登録されている人の権限を変える（名前を押す → 権限を選ぶ。管理者だけ。自分の権限は変えない。10/9 開発 v16：お母さんを「かんたん編集」にするため） */
+/* 登録されている人の権限を変える（名前を押す → 権限を選ぶ。管理者だけ。自分の権限は変えない。10/9 開発 v16：直美さんを「かんたん編集」にするため） */
 const auRoleHTML = () => { const u = AU.sel && Array.isArray(AU.users) && AU.users.find(x => x.name === AU.sel); if (!u) return '<small class="auhint aurh">名前を押すと、その人の権限を変えられます</small>';
   if (auN(u.name) === auN(S.user && S.user.name)) return `<div class="aurc"><small class="auhint">自分の権限は、ここでは変えられません</small></div>`;
   return `<div class="aurc"><p class="aurt">「${esc(u.name)}」さんの権限</p><div class="mdpks aurole">${AU_ROLES.map(([k, d]) => `<button type="button" class="mdpk${k === u.role ? ' on' : ''}" data-aurset="${k}"${k === u.role ? ' disabled' : ''}><b>${k}${k === u.role ? '<span>いまの権限</span>' : ''}</b><small>${d}</small></button>`).join('')}</div></div>`; };
@@ -11150,7 +11150,7 @@ async function aiNoLimit(){ const on = !S.aiNoLim;
 const vmLab = v => v === 'guest' ? 'ゲスト' : v === 'view' ? '閲覧' : v === 'easy' ? 'かんたん編集' : 'フル';
 function modePick(){ if (!S.user || S.user.role === 'ゲスト' || S.user.role === 'かんたん編集') return; const cur = S.vm || 'full';
   const op = (k, t, d) => `<button type="button" class="mdpk${k === cur ? ' on' : ''}" data-mdpk="${k}"><b>${t}${k === cur ? '<span>いまのモード</span>' : ''}</b><small>${d}</small></button>`;
-  openSheet(`<h3>モード選択</h3><div class="mdpks">${op('full', 'フルモード', 'いつもの画面。' + esc(S.user.role) + 'の権限でできることが全部使えます')}${canRole() ? op('easy', 'かんたん編集モード', '権限「かんたん編集」の人と同じ画面（お母さん向け）。直す機能はカード・場所・名前・写真の追加などだけで、画像の編集・書類のハイライト・更新記録・組の編集などは出ません') : ''}${canRole() ? op('view', '閲覧モード', '編集できない以外は、フルモードと同じ（書類は見るだけ）。更新記録・届いたものは出ません') : ''}${op('guest', 'ゲストモード', '開くと展示ビュー。作品を見るだけ（ホーム・書類・更新記録・届いたもの・編集は出ません）。AI に質問はできます')}</div>
+  openSheet(`<h3>モード選択</h3><div class="mdpks">${op('full', 'フルモード', 'いつもの画面。' + esc(S.user.role) + 'の権限でできることが全部使えます')}${canRole() ? op('easy', 'かんたん編集モード', '権限「かんたん編集」の人と同じ画面（直美さん向け）。直す機能はカード・場所・名前・写真の追加などだけで、画像の編集・書類のハイライト・更新記録・組の編集などは出ません') : ''}${canRole() ? op('view', '閲覧モード', '編集できない以外は、フルモードと同じ（書類は見るだけ）。更新記録・届いたものは出ません') : ''}${op('guest', 'ゲストモード', '開くと展示ビュー。作品を見るだけ（ホーム・書類・更新記録・届いたもの・編集は出ません）。AI に質問はできます')}</div>
     <p class="hint">この端末だけの設定です。もどすときは、もう一度ここで「フルモード」を選んでください。</p><div class="actions one"><button type="button" class="act" data-close>閉じる</button></div>`); }
 document.addEventListener('click', e => { const b = e.target.closest('#sheetbox [data-mdpk]'); if (!b || !S.user) return; const m = b.dataset.mdpk, nm = m === 'full' ? '' : m; if (nm === (S.vm || '')) return closeSheet();
     try { nm ? localStorage.setItem('smr_vmode', String(S.user.name || '') + '|' + nm) : localStorage.removeItem('smr_vmode'); } catch(e){}
@@ -12055,7 +12055,7 @@ async function freshDone(f){ let lb = ''; try { lb = await call('appBuild'); } c
 })();
 
 
-/* ---------- 確認メモ（お母さんに確認してほしいこと：付箋） ---------- */
+/* ---------- 確認メモ（直美さんに確認してほしいこと：付箋） ---------- */
 const isChecker = () => !!(S.user && S.user.name === (S.memoChecker||'直美'));
 function memoCard(m){
   const nos = String(m['作品番号']||'').split(',').filter(Boolean).map(n => workOf(n) ? n : (mrgTo(n) || n)).filter((n, i, a) => a.indexOf(n) === i), done = !!m['確認済み'], ok = isChecker(); /* 旧番号はいまの番号で1つに */
@@ -12085,16 +12085,16 @@ document.addEventListener('input', e => { const el = e.target; if (!el.matches |
 });
 /* 展覧会・画集・作品のページに、つながっているメモを出す */
 function memosFor(id){ if (!canEdit()) return ''; const L = (S.memos||[]).filter(m => !m['確認済み'] && (memoRel(m).includes(String(id)) || String(m['作品番号']||'').split(',').some(n => noSet(id).includes(n))));
-  return L.length ? `<h3 class="sec">お母さんへの確認メモ（${L.length}件）</h3><div class="mmlist">${L.map(memoCard).join('')}</div>` : ''; }
+  return L.length ? `<h3 class="sec">直美さんへの確認メモ（${L.length}件）</h3><div class="mmlist">${L.map(memoCard).join('')}</div>` : ''; }
 /* ホームの確認メモ（10/10 開発 v19）：ふだんは1行にたたむ。確認する人（直美さん）で、まだのメモがあれば開いておく */
 function memoFold(){ const open = (S.memos || []).filter(m => !m['確認済み']), me = S.user && S.user.name === (S.memoChecker || MEMO_CHECKER_N);
-  return `<details class="hg-card hg-memo hgmf"${me && open.length ? ' open' : ''}><summary class="hgmfs"><span>お母さんへの確認メモ <small>${open.length ? open.length + '件' : 'なし'}</small></span></summary>${memoHTML()}</details>`; }
+  return `<details class="hg-card hg-memo hgmf"${me && open.length ? ' open' : ''}><summary class="hgmfs"><span>直美さんへの確認メモ <small>${open.length ? open.length + '件' : 'なし'}</small></span></summary>${memoHTML()}</details>`; }
 const MEMO_CHECKER_N = '直美';
 function memoHTML(){
   if (!canEdit()) return '';
   const M = (S.memos||[]).slice().sort((a, b) => String(b['作成日時']).localeCompare(String(a['作成日時'])));
   const open = M.filter(m => !m['確認済み']), done = M.filter(m => m['確認済み']);
-  return `<div class="mmhd"><h2 class="hsec">お母さんへの確認メモ${open.length ? '（' + open.length + '件）' : ''}</h2><button type="button" class="mmadd" data-mmadd="1">＋ メモを書く</button></div>
+  return `<div class="mmhd"><h2 class="hsec">直美さんへの確認メモ${open.length ? '（' + open.length + '件）' : ''}</h2><button type="button" class="mmadd" data-mmadd="1">＋ メモを書く</button></div>
     ${open.length ? `<div class="mmlist">${open.map(memoCard).join('')}</div>` : `<p class="mmempty">確認してほしいことは、いまはありません</p>`}
     ${done.length ? `<details class="mmdone"><summary>確認済み（${done.length}件）</summary><div class="mmlist">${done.map(memoCard).join('')}</div></details>` : ''}`;
 }
@@ -12104,7 +12104,7 @@ function sheetMemo(id){
   const rels = m ? memoRel(m) : (S.pcur && (S.pcur.t==='ex' || S.pcur.t==='pb') && !$('#page').classList.contains('hidden') ? [S.pcur.id] : []);
   const rrow = id => { const r = id ? relOf(id) : null; return `<div class="mmwrow"><input class="mmrin" autocomplete="off" value="${esc(r ? r.label : '')}" data-rid="${esc(r ? id : '')}" placeholder="展覧会名・本の名前などを入れる"><button type="button" data-mmrm="1" aria-label="外す">×</button></div>`; };
   const row = no => `<div class="mmwrow"><input class="mmwin" autocomplete="off" value="${esc(no ? wLabel(no) : '')}" placeholder="番号か作品名を入れる"><button type="button" data-mmrm="1" aria-label="外す">×</button></div>`;
-  openSheet(`<h3>${m ? 'お母さんへの確認メモを直す' : 'お母さんへの確認メモを書く'}</h3><p class="hint">${esc(S.memoChecker||'直美')}さんに確認してほしいことを書きます。ホームのいちばん上に付箋で出ます。</p>
+  openSheet(`<h3>${m ? '直美さんへの確認メモを直す' : '直美さんへの確認メモを書く'}</h3><p class="hint">${esc(S.memoChecker||'直美')}さんに確認してほしいことを書きます。ホームのいちばん上に付箋で出ます。</p>
     ${F('確認してほしいこと', `<textarea id="mmText" placeholder="例：この屏風は京都市美術館にありますか？">${esc(m ? m['内容'] : '')}</textarea>`)}
     <div class="field"><label>関係する作品（いくつでも）</label><div id="mmWs">${(nos.length ? nos : ['']).map(row).join('')}</div>
       <button type="button" class="act" id="mmWAdd" style="width:100%">＋ 作品を追加</button></div>
@@ -12116,7 +12116,7 @@ function sheetMemo(id){
   $('#mmRAdd').onclick = () => { const t = document.createElement('div'); t.innerHTML = rrow(''); $('#mmRs').appendChild(t.firstElementChild); $('#mmRs').lastElementChild.querySelector('input').focus(); };
   $('#mmRs').addEventListener('click', e => { if (e.target.closest('[data-mmrm]')) { const r = e.target.closest('.mmwrow'); if ($('#mmRs').children.length > 1) r.remove(); else { const i = r.querySelector('input'); i.value = ''; i.dataset.rid = ''; } } });
   $('#mmWs').addEventListener('click', e => { if (e.target.closest('[data-mmrm]')) { const r = e.target.closest('.mmwrow'); if ($('#mmWs').children.length > 1) r.remove(); else r.querySelector('input').value = ''; } });
-  if (m) $('#mmDel').onclick = () => { closeSheet(); setTimeout(() => sheetDelete('m', m['メモID'], 'このお母さんへの確認メモ'), 300); };
+  if (m) $('#mmDel').onclick = () => { closeSheet(); setTimeout(() => sheetDelete('m', m['メモID'], 'この直美さんへの確認メモ'), 300); };
   $('#ok').onclick = () => {
     const text = val('mmText'); if (!text.trim()) return alert('確認してほしいことを書いてください');
     const bad = [], list = [];
@@ -12654,7 +12654,7 @@ function lySlotDraw(){ const el = $('#lyss'); if (!el || !LYE) return; const r =
       <input id="lyQ" placeholder="作品群にない作品を、番号か名前で探す" autocomplete="off"><div id="lyRes" class="lycand"></div>
       <div class="lyopt">${[['廃棄', '廃棄した（台帳にない）'], ['譲渡', '寄贈・販売した（台帳にない）'], ['', 'わからない（空にする）']].map(([k, t]) => `<button type="button" data-lyst="${k}" class="${!d.no && (d.st || '') === k ? 'on' : ''}">${t}</button>`).join('')}</div>
       ${d.st === '譲渡' ? `<label class="lyf"><span>相手先</span><input id="lyTo" value="${v(d.to)}" placeholder="美術館名など（個人の名前は書かない）"></label>` : ''}
-      <label class="lyf"><span>メモ</span><input id="lyM" value="${v(d.m)}" placeholder="写真で見えること・お母さんの話など"></label>
+      <label class="lyf"><span>メモ</span><input id="lyM" value="${v(d.m)}" placeholder="写真で見えること・直美さんの話など"></label>
       <b>板の大きさ・並び</b>
       <div class="lysz"><span>H</span><input id="lyH" inputmode="decimal" value="${v(d.h)}"><span>×</span><span>W</span><input id="lyW" inputmode="decimal" value="${v(d.w)}"><span>cm</span><label><input type="checkbox" id="lyEst"${d.est ? ' checked' : ''}> 推定</label></div>
       ${dm && +dm['高さcm'] > 0 && +dm['幅cm'] > 0 && (+dm['高さcm'] !== +d.h || +dm['幅cm'] !== +d.w) ? `<button type="button" class="lysm" data-lyszw="1">台帳のサイズにする（H ${v(dm['高さcm'])} × W ${v(dm['幅cm'])} cm${pnN(wk) ? '・' + pnN(wk) + '枚の全体' : ''}）</button>` : ''}
@@ -12745,7 +12745,7 @@ document.addEventListener('click', e => { const t = e.target; if (!t || !t.close
   const sz = t.closest('[data-lyszw]'); if (sz) { lyRead(); const d = LYE.d, wk = workOf(d.no), dm = wk ? dimMain(wk) : null; if (dm) { d.h = +dm['高さcm']; d.w = +dm['幅cm']; delete d.est; } lySlotDraw(); return; }
   const o2 = t.closest('[data-lyop]'); if (o2) { lyOp(o2.dataset.lyop); return; }
   if (t.closest('[data-lysave]')) { lySlotSave(); return; } });
-/* ---------- A4 で印刷（10/21 本人「母に確認してもらおうとしたら、スマホではなかなか難しそう。配置図と候補作品を A4 でプリントして、アナログで確認できるように」） ----------
+/* ---------- A4 で印刷（10/21 本人「直美に確認してもらおうとしたら、スマホではなかなか難しそう。配置図と候補作品を A4 でプリントして、アナログで確認できるように」） ----------
    1枚目：見取り図と3面の壁（板に大きく 左1・奥3…）と書き方。2枚目から：作品群を1ページ6点（大きい写真・番号・名前・サイズ・今の場所）と「どの板？（　）」の欄。
    ブラウザの印刷（PDF にも）。写真は届くまで待ってから印刷の画面を出す */
 function lyPrWall(o, w){ const { P, L } = lyPos(o, w), tp = Math.max(100, ...w.slots.map(s => lyBot(w, s) + (+s.h || 0))), Y = tp + 40, e = LYEND[w.k];
@@ -14213,12 +14213,12 @@ function exvBuild(root, L, start){
   EXV.capAt = () => { const it = items[ci - 1]; if (!it) return null; const v = it.capM.position.clone().project(cam), b = el.getBoundingClientRect(); return [b.left + (v.x + 1) / 2 * b.width, b.top + (1 - v.y) / 2 * b.height]; }; /* 確かめ用 */
 }
 
-/* ---------- このiPadに保存（お母さんの iPad のローカル版。10/30 開発 v26） ----------
+/* ---------- このiPadに保存（直美さんの iPad のローカル版。10/30 開発 v26） ----------
    台帳（getData の中身）と作品写真（400px・1200px）を、この端末の IndexedDB「smr_lc」に写しておく（ドライブが元、iPad は写し）。
    ネットがあるとき：今までどおり Google の最新を出す。写しは裏で、変わった分だけ少しずつ新しくする（画面を待たせない）。
    ネットがないとき：写しを出す（見る・探す・展示ビュー）。上に「ネットにつながっていません…（〇月〇日時点）」。カードの答えはためて、つながったら送る。
-   使えるのは、お母さん（確認メモの人 S.memoChecker）と管理者だけ。ボタンはホーム画面のアプリで開いたときだけ出す（Safari のタブは7日で消されるため）。
-   写真の取り出しは Google 側の copyThumbs（お母さん・管理者のトークンだけ通す）。書き出し（控え）は ZIP（data.json・表の CSV・写真）を「ファイル」アプリへ */
+   使えるのは、直美さん（確認メモの人 S.memoChecker）と管理者だけ。ボタンはホーム画面のアプリで開いたときだけ出す（Safari のタブは7日で消されるため）。
+   写真の取り出しは Google 側の copyThumbs（直美さん・管理者のトークンだけ通す）。書き出し（控え）は ZIP（data.json・表の CSV・写真）を「ファイル」アプリへ */
 var LC = { db: null, meta: null, run: null, stop: 0, fresh: 0, off: false, n: 0, need: 0, err: '', zip: null };
 const LC_SZ = [400, 1200], LC_MO = 30 * 864e5;
 const lcStandalone = () => { try { return navigator.standalone === true || matchMedia('(display-mode: standalone)').matches; } catch(e){ return false; } };
